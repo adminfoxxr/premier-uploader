@@ -25,7 +25,7 @@ export function TopBar() {
             asChild
             variant="ghost"
             size="sm"
-            className="text-primary-foreground hover:bg-primary-foreground/10"
+            className="text-primary-foreground hover:bg-accent hover:text-accent-foreground"
           >
             <Link to="/how-to-use">
               <BookOpen className="mr-1 h-4 w-4" />
@@ -36,7 +36,7 @@ export function TopBar() {
             asChild
             variant="ghost"
             size="sm"
-            className="text-primary-foreground hover:bg-primary-foreground/10"
+            className="text-primary-foreground hover:bg-accent hover:text-accent-foreground"
           >
             <Link to="/upload">
               <Plus className="mr-1 h-4 w-4" />
@@ -55,7 +55,7 @@ export function TopBar() {
                 variant="ghost"
                 size="sm"
                 onClick={handleSignOut}
-                className="text-primary-foreground hover:bg-primary-foreground/10"
+                className="text-primary-foreground hover:bg-accent hover:text-accent-foreground"
               >
                 <LogOut className="h-4 w-4" />
               </Button>
