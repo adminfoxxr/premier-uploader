@@ -4,7 +4,7 @@ import { Lock, LogOut } from "lucide-react";
 import { toast } from "sonner";
 import { useServerFn } from "@tanstack/react-start";
 import { verifyAdminPasscode } from "@/lib/admin-auth.functions";
-import { useAuth, setAdminSession } from "@/lib/auth-context";
+import { useAuth } from "@/lib/auth-context";
 import { ADMIN_EMAIL } from "@/lib/app-config";
 import { PageShell } from "@/components/layout";
 import { Button } from "@/components/ui/button";
@@ -76,6 +76,7 @@ function AdminLayout() {
 
 function AdminGate() {
   const navigate = useNavigate();
+  const { adminSignIn } = useAuth();
   const verifyFn = useServerFn(verifyAdminPasscode);
   const [passcode, setPasscode] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -85,7 +86,7 @@ function AdminGate() {
     setSubmitting(true);
     try {
       const res = await verifyFn({ data: { passcode } });
-      setAdminSession(res.email, passcode);
+      adminSignIn(res.email, passcode);
       toast.success("Signed in as admin.");
       navigate({ to: "/admin" });
     } catch (err) {

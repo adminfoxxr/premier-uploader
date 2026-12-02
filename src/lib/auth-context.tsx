@@ -18,6 +18,7 @@ type AuthState = {
   isAdmin: boolean;
   adminPasscode: string | null;
   signOut: () => Promise<void>;
+  adminSignIn: (email: string, passcode: string) => void;
   adminSignOut: () => void;
   refresh: () => Promise<void>;
 };
@@ -33,13 +34,23 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [admin, setAdmin] = useState<AdminSession>(null);
 
   useEffect(() => {
+    const restoreAdmin = () => {
+      try {
+        const raw = localStorage.getItem(ADMIN_KEY);
+        setAdmin(raw ? (JSON.parse(raw) as AdminSession) : null);
+      } catch {
+        // ignore
+      }
+    };
+
     // Restore admin session from localStorage
-    try {
-      const raw = localStorage.getItem(ADMIN_KEY);
-      if (raw) setAdmin(JSON.parse(raw));
-    } catch {
-      // ignore
-    }
+    restoreAdmin();
+
+    // Pick up admin-session changes made via setAdminSession (same-tab).
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === ADMIN_KEY || e.key === null) restoreAdmin();
+    };
+    window.addEventListener("storage", onStorage);
 
     // Cloud session
     supabase.auth.getSession().then(({ data }) => {
@@ -54,7 +65,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setLoading(false);
     });
 
-    return () => sub.subscription.unsubscribe();
+    return () => {
+      window.removeEventListener("storage", onStorage);
+      sub.subscription.unsubscribe();
+    };
   }, []);
 
   const refresh = async () => {
@@ -67,6 +81,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     await supabase.auth.signOut();
     setUser(null);
     setSession(null);
+  };
+
+  const adminSignIn = (email: string, passcode: string) => {
+    const sess = { email, passcode };
+    localStorage.setItem(ADMIN_KEY, JSON.stringify(sess));
+    setAdmin(sess);
   };
 
   const adminSignOut = () => {
@@ -83,6 +103,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       isAdmin: !!admin && admin.email === ADMIN_EMAIL,
       adminPasscode: admin?.passcode ?? null,
       signOut,
+      adminSignIn,
       adminSignOut,
       refresh,
     }),
@@ -98,10 +119,15 @@ export function useAuth() {
   return ctx;
 }
 
-// Persist admin session to localStorage when set externally.
+// Backwards-compat helper for any caller that still imports it. The
+// preferred path is useAuth().adminSignIn, which also updates in-memory state.
 export function setAdminSession(email: string, passcode: string) {
   const sess = { email, passcode };
   localStorage.setItem(ADMIN_KEY, JSON.stringify(sess));
-  // Notify active provider by dispatching a storage-like event is complex;
-  // callers should also force a re-render/navigation.
+  // Dispatch a storage event so a live AuthProvider picks up the change.
+  try {
+    window.dispatchEvent(new StorageEvent("storage", { key: ADMIN_KEY }));
+  } catch {
+    // ignore
+  }
 }
