@@ -31,11 +31,7 @@ export async function listJobsPublic(
   }
 
   const sortCol =
-    opts.sortKey === "created"
-      ? "created_at"
-      : opts.sortKey === "date"
-        ? "project_date"
-        : "title";
+    opts.sortKey === "created" ? "created_at" : opts.sortKey === "date" ? "project_date" : "title";
   q = q.order(sortCol, {
     ascending: opts.sortDir === "asc",
     nullsFirst: opts.sortKey === "date" ? false : undefined,
@@ -49,22 +45,13 @@ export async function listJobsPublic(
   return { items: data ?? [], total: count ?? 0 };
 }
 
-export async function getJobPublic(
-  client: SupabaseLike,
-  id: string,
-): Promise<any | null> {
-  const { data, error } = await client
-    .from("jobs")
-    .select("*")
-    .eq("id", id)
-    .maybeSingle();
+export async function getJobPublic(client: SupabaseLike, id: string): Promise<any | null> {
+  const { data, error } = await client.from("jobs").select("*").eq("id", id).maybeSingle();
   if (error) throw new Error(error.message);
   return data;
 }
 
-export async function listTagsPublic(
-  client: SupabaseLike,
-): Promise<string[]> {
+export async function listTagsPublic(client: SupabaseLike): Promise<string[]> {
   const { data, error } = await client.from("jobs").select("tags");
   if (error) throw new Error(error.message);
   const set = new Set<string>();

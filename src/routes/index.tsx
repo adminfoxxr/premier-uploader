@@ -51,12 +51,14 @@ function Hub() {
     queryKey: ["jobs", search, tag, sortKey, sortDir, page, pageSize],
     queryFn: () =>
       listJobsFn({
-        search: search || undefined,
-        tag: tag || undefined,
-        sortKey,
-        sortDir,
-        page,
-        pageSize,
+        data: {
+          search: search || undefined,
+          tag: tag || undefined,
+          sortKey,
+          sortDir,
+          page,
+          pageSize,
+        },
       }),
   });
 
@@ -70,10 +72,7 @@ function Hub() {
   const totalPages = Math.max(1, Math.ceil(total / pageSize));
 
   const gridCols = useMemo(
-    () =>
-      view === "grid"
-        ? `grid gap-4 sm:grid-cols-2 lg:grid-cols-${columns}`
-        : "",
+    () => (view === "grid" ? `grid gap-4 sm:grid-cols-2 lg:grid-cols-${columns}` : ""),
     [view, columns],
   );
 
@@ -86,9 +85,7 @@ function Hub() {
             {HERO_HEADLINE.split(HERO_ACCENT)[0]}
             <span className="text-accent">{HERO_ACCENT}</span>
           </h1>
-          <p className="mt-6 max-w-2xl text-base text-primary-foreground/80 sm:text-lg">
-            {INTRO}
-          </p>
+          <p className="mt-6 max-w-2xl text-base text-primary-foreground/80 sm:text-lg">{INTRO}</p>
         </div>
       </section>
 
@@ -126,10 +123,7 @@ function Hub() {
               ))}
             </SelectContent>
           </Select>
-          <Select
-            value={sortKey}
-            onValueChange={(v) => setSortKey(v as SortKey)}
-          >
+          <Select value={sortKey} onValueChange={(v) => setSortKey(v as SortKey)}>
             <SelectTrigger className="w-[170px]">
               <SelectValue />
             </SelectTrigger>
@@ -166,10 +160,7 @@ function Hub() {
             </Button>
           </div>
           {view === "grid" && (
-            <Select
-              value={String(columns)}
-              onValueChange={(v) => setColumns(Number(v))}
-            >
+            <Select value={String(columns)} onValueChange={(v) => setColumns(Number(v))}>
               <SelectTrigger className="w-[90px]">
                 <SelectValue />
               </SelectTrigger>
@@ -212,8 +203,8 @@ function Hub() {
         ) : items.length === 0 ? (
           <div className="rounded-lg border border-dashed border-border py-20 text-center">
             <p className="text-muted-foreground">
-              Start uploading projects. Your projects will show up below once you
-              log your first completed job.
+              Start uploading projects. Your projects will show up below once you log your first
+              completed job.
             </p>
           </div>
         ) : view === "grid" ? (

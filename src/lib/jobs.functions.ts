@@ -57,12 +57,10 @@ export const getJob = createServerFn({ method: "GET" })
     return job as Job | null;
   });
 
-export const listAllTags = createServerFn({ method: "GET" }).handler(
-  async () => {
-    const client = publishableClient();
-    return listTagsPublic(client);
-  },
-);
+export const listAllTags = createServerFn({ method: "GET" }).handler(async () => {
+  const client = publishableClient();
+  return listTagsPublic(client);
+});
 
 // ---- Protected writes (RLS-scoped to caller) ----
 
@@ -103,9 +101,7 @@ export const createJob = createServerFn({ method: "POST" })
 
 export const updateJob = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .validator((data) =>
-    z.object({ id: z.string(), patch: jobInputSchema.partial() }).parse(data),
-  )
+  .validator((data) => z.object({ id: z.string(), patch: jobInputSchema.partial() }).parse(data))
   .handler(async ({ data, context }) => {
     const patch = normalizeJobInput(data.patch as JobInput);
     const { data: updated, error } = await context.supabase
@@ -122,10 +118,7 @@ export const deleteJob = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .validator((data) => z.object({ id: z.string() }).parse(data))
   .handler(async ({ data, context }) => {
-    const { error } = await context.supabase
-      .from("jobs")
-      .delete()
-      .eq("id", data.id);
+    const { error } = await context.supabase.from("jobs").delete().eq("id", data.id);
     if (error) throw new Error(error.message);
     return { ok: true };
   });
@@ -178,11 +171,7 @@ export const listMyJobs = createServerFn({ method: "GET" })
       .select("*", { count: "exact" })
       .eq("created_by", context.userId);
     const sortCol =
-      data?.sortKey === "date"
-        ? "project_date"
-        : data?.sortKey === "name"
-          ? "title"
-          : "created_at";
+      data?.sortKey === "date" ? "project_date" : data?.sortKey === "name" ? "title" : "created_at";
     q = q.order(sortCol, {
       ascending: data?.sortDir === "asc",
       nullsFirst: data?.sortKey === "date" ? false : undefined,

@@ -1,18 +1,12 @@
-import {
-  createContext,
-  useContext,
-  useEffect,
-  useMemo,
-  useState,
-  type ReactNode,
-} from "react";
+import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import type { Session, User } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
 import { ADMIN_EMAIL } from "./app-config";
 
 // Admin session is kept in localStorage (per spec). Cloud auth sessions are
-// managed by the supabase client itself.
-type AdminSession = { email: string } | null;
+// managed by the supabase client itself. The passcode is retained so admin
+// server functions (which re-verify it) can be called from the client.
+type AdminSession = { email: string; passcode: string } | null;
 
 type AuthState = {
   // Cloud technician session
@@ -22,6 +16,7 @@ type AuthState = {
   // Super admin (passcode) session
   admin: AdminSession;
   isAdmin: boolean;
+  adminPasscode: string | null;
   signOut: () => Promise<void>;
   adminSignOut: () => void;
   refresh: () => Promise<void>;
@@ -86,6 +81,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       loading,
       admin,
       isAdmin: !!admin && admin.email === ADMIN_EMAIL,
+      adminPasscode: admin?.passcode ?? null,
       signOut,
       adminSignOut,
       refresh,
@@ -103,6 +99,9 @@ export function useAuth() {
 }
 
 // Persist admin session to localStorage when set externally.
-export function setAdminSession(email: string) {
-  localStorage.setItem(ADMIN_KEY, JSON.stringify({ email }));
+export function setAdminSession(email: string, passcode: string) {
+  const sess = { email, passcode };
+  localStorage.setItem(ADMIN_KEY, JSON.stringify(sess));
+  // Notify active provider by dispatching a storage-like event is complex;
+  // callers should also force a re-render/navigation.
 }

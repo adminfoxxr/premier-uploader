@@ -36,11 +36,7 @@ export function JobCard({ job, columns = 3 }: { job: Job; columns?: number }) {
               className="h-full w-full object-cover transition-transform group-hover:scale-105"
             />
           ) : (
-            <video
-              src={cover.url}
-              className="h-full w-full object-cover"
-              muted
-            />
+            <video src={cover.url} className="h-full w-full object-cover" muted />
           )
         ) : (
           <div className="flex h-full w-full items-center justify-center bg-secondary/20 text-secondary">
@@ -52,9 +48,7 @@ export function JobCard({ job, columns = 3 }: { job: Job; columns?: number }) {
         <h3 className="font-heading text-base font-semibold text-foreground line-clamp-1">
           {job.title}
         </h3>
-        {job.service && (
-          <p className="mt-1 text-sm font-medium text-secondary">{job.service}</p>
-        )}
+        {job.service && <p className="mt-1 text-sm font-medium text-secondary">{job.service}</p>}
         <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
           {job.city && (
             <span className="inline-flex items-center gap-1">
@@ -94,7 +88,12 @@ export function JobRow({ job }: { job: Job }) {
     >
       <div className="h-16 w-24 flex-shrink-0 overflow-hidden rounded bg-muted">
         {cover && cover.type.startsWith("image") ? (
-          <img src={cover.url} alt={job.title} loading="lazy" className="h-full w-full object-cover" />
+          <img
+            src={cover.url}
+            alt={job.title}
+            loading="lazy"
+            className="h-full w-full object-cover"
+          />
         ) : (
           <div className="flex h-full w-full items-center justify-center text-secondary">
             <Wrench className="h-5 w-5" />
@@ -112,7 +111,9 @@ export function JobRow({ job }: { job: Job }) {
       {job.tags && job.tags.length > 0 && (
         <div className="hidden flex-wrap gap-1 sm:flex">
           {job.tags.slice(0, 3).map((t) => (
-            <span key={t} className="rounded-full bg-secondary/15 px-2 py-0.5 text-xs">{t}</span>
+            <span key={t} className="rounded-full bg-secondary/15 px-2 py-0.5 text-xs">
+              {t}
+            </span>
           ))}
         </div>
       )}

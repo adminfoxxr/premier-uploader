@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useServerFn, useQuery } from "@tanstack/react-start";
+import { useServerFn } from "@tanstack/react-start";
 import { useState } from "react";
 import { toast } from "sonner";
 import { submitFeedback } from "@/lib/feedback.functions";
@@ -50,7 +50,7 @@ function HowToUse() {
     if (!message.trim()) return;
     setSubmitting(true);
     try {
-      await submitFn({ name, email, category, message });
+      await submitFn({ data: { name, email, category, message } });
       toast.success("Thanks for your feedback!");
       setName("");
       setEmail("");
@@ -66,12 +66,9 @@ function HowToUse() {
   return (
     <PageShell>
       <div className="mx-auto max-w-3xl px-4 py-12">
-        <h1 className="font-heading text-3xl font-bold text-foreground">
-          How to use
-        </h1>
+        <h1 className="font-heading text-3xl font-bold text-foreground">How to use</h1>
         <p className="mt-2 text-muted-foreground">
-          A quick guide for {INDUSTRY.toLowerCase()} technicians logging a
-          completed job.
+          A quick guide for {INDUSTRY.toLowerCase()} technicians logging a completed job.
         </p>
 
         <ol className="mt-8 space-y-4">
@@ -87,9 +84,7 @@ function HowToUse() {
 
         {/* Feedback form */}
         <div className="mt-16 rounded-lg border border-border bg-card p-6">
-          <h2 className="font-heading text-xl font-semibold text-foreground">
-            Feedback
-          </h2>
+          <h2 className="font-heading text-xl font-semibold text-foreground">Feedback</h2>
           <p className="mt-1 text-sm text-muted-foreground">
             Have a suggestion or found a bug? Let us know.
           </p>
@@ -97,11 +92,7 @@ function HowToUse() {
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="space-y-1.5">
                 <Label htmlFor="fb-name">Name</Label>
-                <Input
-                  id="fb-name"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                />
+                <Input id="fb-name" value={name} onChange={(e) => setName(e.target.value)} />
               </div>
               <div className="space-y-1.5">
                 <Label htmlFor="fb-email">Email</Label>

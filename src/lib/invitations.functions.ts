@@ -24,9 +24,7 @@ export const listInvitations = createServerFn({ method: "GET" })
 // Admin: create (send) an invitation.
 export const createInvitation = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .validator((data) =>
-    z.object({ email: z.string().email().max(255) }).parse(data),
-  )
+  .validator((data) => z.object({ email: z.string().email().max(255) }).parse(data))
   .handler(async ({ data, context }) => {
     const token = newToken();
     const { data: inserted, error } = await context.supabase
@@ -96,10 +94,9 @@ export const sendPasswordReset = createServerFn({ method: "POST" })
   .validator((data) => z.object({ email: z.string().email() }).parse(data))
   .handler(async ({ data }) => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { error } = await supabaseAdmin.auth.resetPasswordForEmail(
-      data.email,
-      { redirectTo: `${origin()}/set-password` },
-    );
+    const { error } = await supabaseAdmin.auth.resetPasswordForEmail(data.email, {
+      redirectTo: `${origin()}/set-password`,
+    });
     if (error) throw new Error(error.message);
     return { ok: true };
   });
@@ -123,14 +120,8 @@ export const getInvitationByToken = createServerFn({ method: "GET" })
     if (error) throw new Error(error.message);
     if (!row) return null;
     // Expire if past expires_at.
-    if (
-      row.status === "pending" &&
-      new Date(row.expires_at).getTime() < Date.now()
-    ) {
-      await client
-        .from("invitations")
-        .update({ status: "expired" })
-        .eq("id", row.id);
+    if (row.status === "pending" && new Date(row.expires_at).getTime() < Date.now()) {
+      await client.from("invitations").update({ status: "expired" }).eq("id", row.id);
       row.status = "expired";
     }
     return row as Invitation;
@@ -162,12 +153,9 @@ export const acceptInvitation = createServerFn({ method: "POST" })
       .maybeSingle();
     if (lookupErr) throw new Error(lookupErr.message);
     if (!row) throw new Error("Invitation not found.");
-    if (!safeEqual(row.email, data.email))
-      throw new Error("Email does not match this invitation.");
-    if (row.status !== "pending")
-      throw new Error(`Invitation is ${row.status}.`);
-    if (new Date(row.expires_at).getTime() < Date.now())
-      throw new Error("Invitation has expired.");
+    if (!safeEqual(row.email, data.email)) throw new Error("Email does not match this invitation.");
+    if (row.status !== "pending") throw new Error(`Invitation is ${row.status}.`);
+    if (new Date(row.expires_at).getTime() < Date.now()) throw new Error("Invitation has expired.");
 
     // Sign in / set password. The user was created by the invite email; we
     // verify by signing in with the new password (Cloud requires the user
@@ -184,10 +172,9 @@ export const acceptInvitation = createServerFn({ method: "POST" })
         (u) => u.email?.toLowerCase() === data.email.toLowerCase(),
       );
       if (existing) {
-        const { error: updErr } =
-          await supabaseAdmin.auth.admin.updateUserById(existing.id, {
-            password: data.password,
-          });
+        const { error: updErr } = await supabaseAdmin.auth.admin.updateUserById(existing.id, {
+          password: data.password,
+        });
         if (updErr) throw new Error(updErr.message);
       } else {
         const { error: signUpErr } = await client.auth.signUp({
@@ -211,7 +198,6 @@ export const acceptInvitation = createServerFn({ method: "POST" })
 
 function origin() {
   return (
-    process.env["VITE_APP_URL"] ??
-    (typeof window !== "undefined" ? window.location.origin : "")
+    process.env["VITE_APP_URL"] ?? (typeof window !== "undefined" ? window.location.origin : "")
   );
 }

@@ -61,11 +61,7 @@ export function TopBar() {
               </Button>
             </>
           ) : (
-            <Button
-              asChild
-              variant="secondary"
-              size="sm"
-            >
+            <Button asChild variant="secondary" size="sm">
               <Link to="/admin">
                 <LogIn className="mr-1 h-4 w-4" />
                 Sign in

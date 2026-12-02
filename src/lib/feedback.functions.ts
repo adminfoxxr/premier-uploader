@@ -6,12 +6,14 @@ import type { Feedback } from "./types";
 // Public feedback submission (no auth).
 export const submitFeedback = createServerFn({ method: "POST" })
   .validator((data) =>
-    z.object({
-      name: z.string().max(255).optional(),
-      email: z.string().email().max(255).optional(),
-      category: z.string().max(100).optional(),
-      message: z.string().min(1).max(5000),
-    }).parse(data),
+    z
+      .object({
+        name: z.string().max(255).optional(),
+        email: z.string().email().max(255).optional(),
+        category: z.string().max(100).optional(),
+        message: z.string().min(1).max(5000),
+      })
+      .parse(data),
   )
   .handler(async ({ data }) => {
     const { createClient } = await import("@supabase/supabase-js");
@@ -43,10 +45,7 @@ export const deleteFeedback = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .validator((data) => z.object({ id: z.string() }).parse(data))
   .handler(async ({ data, context }) => {
-    const { error } = await context.supabase
-      .from("feedback")
-      .delete()
-      .eq("id", data.id);
+    const { error } = await context.supabase.from("feedback").delete().eq("id", data.id);
     if (error) throw new Error(error.message);
     return { ok: true };
   });

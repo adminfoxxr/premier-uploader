@@ -11,7 +11,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 export const Route = createFileRoute("/accept-invite")({
   component: AcceptInvite,
   validateSearch: (search: Record<string, unknown>) => ({
-    token: (search.token as string) ?? "",
+    token: (search["token"] as string) ?? "",
   }),
   ssr: false,
   head: () => ({
@@ -35,7 +35,7 @@ function AcceptInvite() {
       setChecked(true);
       return;
     }
-    getFn({ token }).then((r) => {
+    getFn({ data: { token } }).then((r) => {
       setInvite(r);
       if (r) setEmail(r.email);
       setChecked(true);
@@ -46,7 +46,7 @@ function AcceptInvite() {
     e.preventDefault();
     setLoading(true);
     try {
-      await acceptFn({ token, email, password });
+      await acceptFn({ data: { token, email, password } });
       toast.success("Password set! You can now sign in.");
       navigate({ to: "/admin" });
     } catch (err) {
@@ -69,9 +69,7 @@ function AcceptInvite() {
       <Card className="w-full max-w-md">
         <CardHeader>
           <CardTitle>Accept your invitation</CardTitle>
-          <CardDescription>
-            Set a password to activate your technician account.
-          </CardDescription>
+          <CardDescription>Set a password to activate your technician account.</CardDescription>
         </CardHeader>
         <CardContent>
           {!invite ? (

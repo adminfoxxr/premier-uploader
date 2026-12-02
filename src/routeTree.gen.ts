@@ -11,8 +11,23 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AcceptInviteRouteImport } from './routes/accept-invite'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as HowToUseRouteImport } from './routes/how-to-use'
 import { Route as SetPasswordRouteImport } from './routes/set-password'
+import { Route as UploadRouteImport } from './routes/upload'
+import { Route as AdminIndexRouteImport } from './routes/admin.index'
+import { Route as AdminChangelogsRouteImport } from './routes/admin.changelogs'
+import { Route as AdminErrorLogsRouteImport } from './routes/admin.error-logs'
+import { Route as AdminFeedbackRouteImport } from './routes/admin.feedback'
+import { Route as AdminSettingsRouteImport } from './routes/admin.settings'
+import { Route as AdminUsersRouteImport } from './routes/admin.users'
+import { Route as DashboardIndexRouteImport } from './routes/dashboard.index'
+import { Route as DashboardSettingsRouteImport } from './routes/dashboard.settings'
+import { Route as ProjectsIdRouteImport } from './routes/projects.$id'
+import { Route as ProjectsIdIndexRouteImport } from './routes/projects.$id.index'
+import { Route as ProjectsIdEditRouteImport } from './routes/projects.$id.edit'
+import { Route as DashboardProjectsIdEditRouteImport } from './routes/dashboard.projects.$id.edit'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -22,6 +37,16 @@ const IndexRoute = IndexRouteImport.update({
 const AcceptInviteRoute = AcceptInviteRouteImport.update({
   id: '/accept-invite',
   path: '/accept-invite',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardRoute = DashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HowToUseRoute = HowToUseRouteImport.update({
@@ -34,39 +59,205 @@ const SetPasswordRoute = SetPasswordRouteImport.update({
   path: '/set-password',
   getParentRoute: () => rootRouteImport,
 } as any)
+const UploadRoute = UploadRouteImport.update({
+  id: '/upload',
+  path: '/upload',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminChangelogsRoute = AdminChangelogsRouteImport.update({
+  id: '/changelogs',
+  path: '/changelogs',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminErrorLogsRoute = AdminErrorLogsRouteImport.update({
+  id: '/error-logs',
+  path: '/error-logs',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminFeedbackRoute = AdminFeedbackRouteImport.update({
+  id: '/feedback',
+  path: '/feedback',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminSettingsRoute = AdminSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminUsersRoute = AdminUsersRouteImport.update({
+  id: '/users',
+  path: '/users',
+  getParentRoute: () => AdminRoute,
+} as any)
+const DashboardIndexRoute = DashboardIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardSettingsRoute = DashboardSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const ProjectsIdRoute = ProjectsIdRouteImport.update({
+  id: '/projects/$id',
+  path: '/projects/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProjectsIdIndexRoute = ProjectsIdIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ProjectsIdRoute,
+} as any)
+const ProjectsIdEditRoute = ProjectsIdEditRouteImport.update({
+  id: '/edit',
+  path: '/edit',
+  getParentRoute: () => ProjectsIdRoute,
+} as any)
+const DashboardProjectsIdEditRoute = DashboardProjectsIdEditRouteImport.update({
+  id: '/projects/$id/edit',
+  path: '/projects/$id/edit',
+  getParentRoute: () => DashboardRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/accept-invite': typeof AcceptInviteRoute
+  '/admin': typeof AdminRouteWithChildren
+  '/dashboard': typeof DashboardRouteWithChildren
   '/how-to-use': typeof HowToUseRoute
   '/set-password': typeof SetPasswordRoute
+  '/upload': typeof UploadRoute
+  '/admin/changelogs': typeof AdminChangelogsRoute
+  '/admin/error-logs': typeof AdminErrorLogsRoute
+  '/admin/feedback': typeof AdminFeedbackRoute
+  '/admin/settings': typeof AdminSettingsRoute
+  '/admin/users': typeof AdminUsersRoute
+  '/dashboard/settings': typeof DashboardSettingsRoute
+  '/projects/$id': typeof ProjectsIdRouteWithChildren
+  '/admin/': typeof AdminIndexRoute
+  '/dashboard/': typeof DashboardIndexRoute
+  '/projects/$id/edit': typeof ProjectsIdEditRoute
+  '/projects/$id/': typeof ProjectsIdIndexRoute
+  '/dashboard/projects/$id/edit': typeof DashboardProjectsIdEditRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/accept-invite': typeof AcceptInviteRoute
   '/how-to-use': typeof HowToUseRoute
   '/set-password': typeof SetPasswordRoute
+  '/upload': typeof UploadRoute
+  '/admin/changelogs': typeof AdminChangelogsRoute
+  '/admin/error-logs': typeof AdminErrorLogsRoute
+  '/admin/feedback': typeof AdminFeedbackRoute
+  '/admin/settings': typeof AdminSettingsRoute
+  '/admin/users': typeof AdminUsersRoute
+  '/dashboard/settings': typeof DashboardSettingsRoute
+  '/admin': typeof AdminIndexRoute
+  '/dashboard': typeof DashboardIndexRoute
+  '/projects/$id/edit': typeof ProjectsIdEditRoute
+  '/projects/$id': typeof ProjectsIdIndexRoute
+  '/dashboard/projects/$id/edit': typeof DashboardProjectsIdEditRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/accept-invite': typeof AcceptInviteRoute
+  '/admin': typeof AdminRouteWithChildren
+  '/dashboard': typeof DashboardRouteWithChildren
   '/how-to-use': typeof HowToUseRoute
   '/set-password': typeof SetPasswordRoute
+  '/upload': typeof UploadRoute
+  '/admin/changelogs': typeof AdminChangelogsRoute
+  '/admin/error-logs': typeof AdminErrorLogsRoute
+  '/admin/feedback': typeof AdminFeedbackRoute
+  '/admin/settings': typeof AdminSettingsRoute
+  '/admin/users': typeof AdminUsersRoute
+  '/dashboard/settings': typeof DashboardSettingsRoute
+  '/projects/$id': typeof ProjectsIdRouteWithChildren
+  '/admin/': typeof AdminIndexRoute
+  '/dashboard/': typeof DashboardIndexRoute
+  '/projects/$id/edit': typeof ProjectsIdEditRoute
+  '/projects/$id/': typeof ProjectsIdIndexRoute
+  '/dashboard/projects/$id/edit': typeof DashboardProjectsIdEditRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/accept-invite' | '/how-to-use' | '/set-password'
+  fullPaths:
+    | '/'
+    | '/accept-invite'
+    | '/admin'
+    | '/dashboard'
+    | '/how-to-use'
+    | '/set-password'
+    | '/upload'
+    | '/admin/changelogs'
+    | '/admin/error-logs'
+    | '/admin/feedback'
+    | '/admin/settings'
+    | '/admin/users'
+    | '/dashboard/settings'
+    | '/projects/$id'
+    | '/admin/'
+    | '/dashboard/'
+    | '/projects/$id/edit'
+    | '/projects/$id/'
+    | '/dashboard/projects/$id/edit'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/accept-invite' | '/how-to-use' | '/set-password'
-  id: '__root__' | '/' | '/accept-invite' | '/how-to-use' | '/set-password'
+  to:
+    | '/'
+    | '/accept-invite'
+    | '/how-to-use'
+    | '/set-password'
+    | '/upload'
+    | '/admin/changelogs'
+    | '/admin/error-logs'
+    | '/admin/feedback'
+    | '/admin/settings'
+    | '/admin/users'
+    | '/dashboard/settings'
+    | '/admin'
+    | '/dashboard'
+    | '/projects/$id/edit'
+    | '/projects/$id'
+    | '/dashboard/projects/$id/edit'
+  id:
+    | '__root__'
+    | '/'
+    | '/accept-invite'
+    | '/admin'
+    | '/dashboard'
+    | '/how-to-use'
+    | '/set-password'
+    | '/upload'
+    | '/admin/changelogs'
+    | '/admin/error-logs'
+    | '/admin/feedback'
+    | '/admin/settings'
+    | '/admin/users'
+    | '/dashboard/settings'
+    | '/projects/$id'
+    | '/admin/'
+    | '/dashboard/'
+    | '/projects/$id/edit'
+    | '/projects/$id/'
+    | '/dashboard/projects/$id/edit'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AcceptInviteRoute: typeof AcceptInviteRoute
+  AdminRoute: typeof AdminRouteWithChildren
+  DashboardRoute: typeof DashboardRouteWithChildren
   HowToUseRoute: typeof HowToUseRoute
   SetPasswordRoute: typeof SetPasswordRoute
+  UploadRoute: typeof UploadRoute
+  ProjectsIdRoute: typeof ProjectsIdRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -85,6 +276,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AcceptInviteRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard': {
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/how-to-use': {
       id: '/how-to-use'
       path: '/how-to-use'
@@ -99,14 +304,159 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/upload': {
+      id: '/upload'
+      path: '/upload'
+      fullPath: '/upload'
+      preLoaderRoute: typeof UploadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/': {
+      id: '/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/changelogs': {
+      id: '/admin/changelogs'
+      path: '/changelogs'
+      fullPath: '/admin/changelogs'
+      preLoaderRoute: typeof AdminChangelogsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/error-logs': {
+      id: '/admin/error-logs'
+      path: '/error-logs'
+      fullPath: '/admin/error-logs'
+      preLoaderRoute: typeof AdminErrorLogsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/feedback': {
+      id: '/admin/feedback'
+      path: '/feedback'
+      fullPath: '/admin/feedback'
+      preLoaderRoute: typeof AdminFeedbackRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/settings': {
+      id: '/admin/settings'
+      path: '/settings'
+      fullPath: '/admin/settings'
+      preLoaderRoute: typeof AdminSettingsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/users': {
+      id: '/admin/users'
+      path: '/users'
+      fullPath: '/admin/users'
+      preLoaderRoute: typeof AdminUsersRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/dashboard/': {
+      id: '/dashboard/'
+      path: '/'
+      fullPath: '/dashboard/'
+      preLoaderRoute: typeof DashboardIndexRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/settings': {
+      id: '/dashboard/settings'
+      path: '/settings'
+      fullPath: '/dashboard/settings'
+      preLoaderRoute: typeof DashboardSettingsRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/projects/$id': {
+      id: '/projects/$id'
+      path: '/projects/$id'
+      fullPath: '/projects/$id'
+      preLoaderRoute: typeof ProjectsIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projects/$id/': {
+      id: '/projects/$id/'
+      path: '/'
+      fullPath: '/projects/$id/'
+      preLoaderRoute: typeof ProjectsIdIndexRouteImport
+      parentRoute: typeof ProjectsIdRoute
+    }
+    '/projects/$id/edit': {
+      id: '/projects/$id/edit'
+      path: '/edit'
+      fullPath: '/projects/$id/edit'
+      preLoaderRoute: typeof ProjectsIdEditRouteImport
+      parentRoute: typeof ProjectsIdRoute
+    }
+    '/dashboard/projects/$id/edit': {
+      id: '/dashboard/projects/$id/edit'
+      path: '/projects/$id/edit'
+      fullPath: '/dashboard/projects/$id/edit'
+      preLoaderRoute: typeof DashboardProjectsIdEditRouteImport
+      parentRoute: typeof DashboardRoute
+    }
   }
 }
+
+interface AdminRouteChildren {
+  AdminChangelogsRoute: typeof AdminChangelogsRoute
+  AdminErrorLogsRoute: typeof AdminErrorLogsRoute
+  AdminFeedbackRoute: typeof AdminFeedbackRoute
+  AdminSettingsRoute: typeof AdminSettingsRoute
+  AdminUsersRoute: typeof AdminUsersRoute
+  AdminIndexRoute: typeof AdminIndexRoute
+}
+
+const AdminRouteChildren: AdminRouteChildren = {
+  AdminChangelogsRoute: AdminChangelogsRoute,
+  AdminErrorLogsRoute: AdminErrorLogsRoute,
+  AdminFeedbackRoute: AdminFeedbackRoute,
+  AdminSettingsRoute: AdminSettingsRoute,
+  AdminUsersRoute: AdminUsersRoute,
+  AdminIndexRoute: AdminIndexRoute,
+}
+
+const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
+
+interface DashboardRouteChildren {
+  DashboardSettingsRoute: typeof DashboardSettingsRoute
+  DashboardIndexRoute: typeof DashboardIndexRoute
+  DashboardProjectsIdEditRoute: typeof DashboardProjectsIdEditRoute
+}
+
+const DashboardRouteChildren: DashboardRouteChildren = {
+  DashboardSettingsRoute: DashboardSettingsRoute,
+  DashboardIndexRoute: DashboardIndexRoute,
+  DashboardProjectsIdEditRoute: DashboardProjectsIdEditRoute,
+}
+
+const DashboardRouteWithChildren = DashboardRoute._addFileChildren(
+  DashboardRouteChildren,
+)
+
+interface ProjectsIdRouteChildren {
+  ProjectsIdEditRoute: typeof ProjectsIdEditRoute
+  ProjectsIdIndexRoute: typeof ProjectsIdIndexRoute
+}
+
+const ProjectsIdRouteChildren: ProjectsIdRouteChildren = {
+  ProjectsIdEditRoute: ProjectsIdEditRoute,
+  ProjectsIdIndexRoute: ProjectsIdIndexRoute,
+}
+
+const ProjectsIdRouteWithChildren = ProjectsIdRoute._addFileChildren(
+  ProjectsIdRouteChildren,
+)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AcceptInviteRoute: AcceptInviteRoute,
+  AdminRoute: AdminRouteWithChildren,
+  DashboardRoute: DashboardRouteWithChildren,
   HowToUseRoute: HowToUseRoute,
   SetPasswordRoute: SetPasswordRoute,
+  UploadRoute: UploadRoute,
+  ProjectsIdRoute: ProjectsIdRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

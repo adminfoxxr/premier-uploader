@@ -16,9 +16,7 @@ export const listUsers = createServerFn({ method: "GET" })
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { data, error } = await supabaseAdmin.auth.admin.listUsers();
     if (error) throw new Error(error.message);
-    const { data: roles } = await supabaseAdmin
-      .from("user_roles")
-      .select("user_id, role");
+    const { data: roles } = await supabaseAdmin.from("user_roles").select("user_id, role");
     const roleMap = new Map<string, string>();
     for (const r of roles ?? []) roleMap.set(r.user_id, r.role);
     return (data.users ?? []).map((u) => ({
@@ -33,9 +31,7 @@ export const listUsers = createServerFn({ method: "GET" })
 export const setUserRole = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .validator((data) =>
-    z
-      .object({ userId: z.string(), role: z.enum(["admin", "user"]) })
-      .parse(data),
+    z.object({ userId: z.string(), role: z.enum(["admin", "user"]) }).parse(data),
   )
   .handler(async ({ data }) => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");

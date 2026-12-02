@@ -19,9 +19,7 @@ export const uploadMedia = createServerFn({ method: "POST" })
       .parse(data),
   )
   .handler(async ({ data }) => {
-    const { ensureProjectFolder, uploadFileToFolder } = await import(
-      "@/lib/ghl-media.server"
-    );
+    const { ensureProjectFolder, uploadFileToFolder } = await import("@/lib/ghl-media.server");
     const folderId = await ensureProjectFolder(data.folder);
     // Decode base64 data URL to ArrayBuffer.
     const base64 = data.dataUrl.split(",")[1] ?? "";

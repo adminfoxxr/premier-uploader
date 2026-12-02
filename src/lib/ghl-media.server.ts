@@ -43,12 +43,9 @@ async function findOrCreateFolder(
   if (res.ok) {
     const json = await res.json();
     // The response key varies; check common shapes.
-    const folders: any[] =
-      json?.folders ?? json?.items ?? json?.data ?? json ?? [];
+    const folders: any[] = json?.folders ?? json?.items ?? json?.data ?? json ?? [];
     const arr = Array.isArray(folders) ? folders : [];
-    const found = arr.find(
-      (f) => (f.name ?? f.title) === name,
-    );
+    const found = arr.find((f) => (f.name ?? f.title) === name);
     if (found) return found.id ?? found._id ?? found.folderId;
   }
 
@@ -103,17 +100,8 @@ export async function uploadFileToFolder(
   const json = await res.json();
   // Response shape varies; extract the url and id.
   const fileUrl =
-    json?.uploadedFile?.url ??
-    json?.url ??
-    json?.file?.url ??
-    json?.uploadedFile?.preview ??
-    "";
-  const fileId =
-    json?.uploadedFile?.id ??
-    json?.id ??
-    json?.file?.id ??
-    json?.fileId ??
-    "";
+    json?.uploadedFile?.url ?? json?.url ?? json?.file?.url ?? json?.uploadedFile?.preview ?? "";
+  const fileId = json?.uploadedFile?.id ?? json?.id ?? json?.file?.id ?? json?.fileId ?? "";
   return {
     url: fileUrl,
     name: file.name,
