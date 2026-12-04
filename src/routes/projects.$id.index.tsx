@@ -57,7 +57,7 @@ function ProjectPage() {
             )}
             <h1 className="mt-4 font-heading text-4xl font-bold text-foreground">{job.title}</h1>
             {job.service && (
-              <p className="mt-1 text-lg font-medium text-secondary">{job.service}</p>
+              <p className="mt-1 text-lg font-medium text-secondary-strong">{job.service}</p>
             )}
             <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm text-muted-foreground">
               {job.city && (
@@ -94,7 +94,7 @@ function ProjectPage() {
 
             {job.testimonial && (
               <div className="mt-8 rounded-lg border-l-4 border-secondary bg-secondary/5 p-4">
-                <Quote className="h-5 w-5 text-secondary" />
+                <Quote className="h-5 w-5 text-secondary-strong" />
                 <p className="mt-2 italic text-foreground/80">{job.testimonial}</p>
               </div>
             )}

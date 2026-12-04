@@ -22,6 +22,7 @@
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary-strong: var(--secondary-strong);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
@@ -48,6 +49,8 @@
   /* Secondary #00a8e8 */
   --secondary: oklch(0.6903 0.1458 235.04);
   --secondary-foreground: oklch(0.2432 0.0664 259.62);
+  /* Darker brand blue for text/icons/focus on light surfaces (>=4.9:1); --secondary is only ~2.7:1 */
+  --secondary-strong: oklch(0.5 0.13 237);
   /* Accent #e9a23b */
   --accent: oklch(0.7639 0.1417 71.98);
   --accent-foreground: oklch(0.2432 0.0664 259.62);
@@ -62,8 +65,9 @@
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.985 0.0008 352.49);
   --border: oklch(0.88 0.01 247.84);
-  --input: oklch(0.88 0.01 247.84);
-  --ring: oklch(0.6903 0.1458 235.04);
+  /* Form control borders need 3:1 against the page (WCAG 1.4.11) */
+  --input: oklch(0.64 0.02 252);
+  --ring: oklch(0.5 0.13 237);
   --heading-font: "Montserrat", sans-serif;
   --body-font: "Roboto", sans-serif;
 }
@@ -75,6 +79,7 @@
   --primary-foreground: oklch(0.2432 0.0664 259.62);
   --secondary: oklch(0.2432 0.0664 259.62);
   --secondary-foreground: oklch(0.985 0.0008 352.49);
+  --secondary-strong: oklch(0.6903 0.1458 235.04);
   --accent: oklch(0.7639 0.1417 71.98);
   --accent-foreground: oklch(0.2432 0.0664 259.62);
   --card: oklch(0.2432 0.0664 259.62);
@@ -140,4 +145,11 @@
 
 html {
   scroll-behavior: smooth;
+}
+
+/* Keyboard focus on navy surfaces (header, hero): the blue ring is invisible there.
+   Unlayered so it wins over the focus-visible:outline-none utility. */
+.on-dark :focus-visible {
+  outline: 2px solid white;
+  outline-offset: 2px;
 }

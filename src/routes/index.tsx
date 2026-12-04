@@ -100,7 +100,7 @@ function Hub() {
         >
           <div className="flex flex-wrap items-center gap-3">
             <div className="group relative min-w-[200px] flex-1">
-              <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground transition-colors group-focus-within:text-secondary" />
+              <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground transition-colors group-focus-within:text-secondary-strong" />
               <Input
                 placeholder="Search jobs…"
                 aria-label="Search jobs"
@@ -246,7 +246,7 @@ function Hub() {
                     }}
                     className={`relative rounded-full px-3 py-1 text-xs font-medium transition-colors ${
                       active
-                        ? "text-primary-foreground"
+                        ? "text-secondary-foreground"
                         : "bg-muted text-muted-foreground hover:bg-secondary/15 hover:text-foreground"
                     }`}
                   >
@@ -364,7 +364,7 @@ const word = {
 function Hero({ total }: { total: number }) {
   const before = HERO_HEADLINE.split(HERO_ACCENT)[0] ?? "";
   return (
-    <section className="relative isolate overflow-hidden bg-primary text-primary-foreground">
+    <section className="on-dark relative isolate overflow-hidden bg-primary text-primary-foreground">
       {/* Ambient water glow */}
       <motion.div
         aria-hidden
@@ -530,7 +530,7 @@ function EmptyState({ filtered }: { filtered: boolean }) {
       <motion.div
         animate={{ y: [0, -8, 0] }}
         transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
-        className="mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-secondary/10 text-secondary"
+        className="mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-secondary/10 text-secondary-strong"
       >
         <Droplet className="h-8 w-8" />
       </motion.div>

@@ -51,7 +51,7 @@ export function JobCard({ job }: { job: Job }) {
             <video src={cover.url} className="h-full w-full object-cover" muted />
           )
         ) : (
-          <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-secondary/15 via-muted to-accent/15 text-secondary">
+          <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-secondary/15 via-muted to-accent/15 text-secondary-strong">
             <Wrench className="h-10 w-10 transition-transform duration-500 group-hover:rotate-[-20deg] group-hover:scale-110" />
           </div>
         )}
@@ -66,10 +66,12 @@ export function JobCard({ job }: { job: Job }) {
         </span>
       </div>
       <div className="p-4">
-        <h3 className="font-heading text-base font-semibold text-foreground line-clamp-1 transition-colors group-hover:text-secondary">
+        <h3 className="font-heading text-base font-semibold text-foreground line-clamp-1 transition-colors group-hover:text-secondary-strong">
           {job.title}
         </h3>
-        {job.service && <p className="mt-1 text-sm font-medium text-secondary">{job.service}</p>}
+        {job.service && (
+          <p className="mt-1 text-sm font-medium text-secondary-strong">{job.service}</p>
+        )}
         <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
           {job.city && (
             <span className="inline-flex items-center gap-1">
@@ -119,16 +121,16 @@ export function JobRow({ job }: { job: Job }) {
             className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
           />
         ) : (
-          <div className="flex h-full w-full items-center justify-center text-secondary">
+          <div className="flex h-full w-full items-center justify-center text-secondary-strong">
             <Wrench className="h-5 w-5" />
           </div>
         )}
       </div>
       <div className="min-w-0 flex-1">
-        <h3 className="font-heading font-semibold text-foreground line-clamp-1 transition-colors group-hover:text-secondary">
+        <h3 className="font-heading font-semibold text-foreground line-clamp-1 transition-colors group-hover:text-secondary-strong">
           {job.title}
         </h3>
-        {job.service && <p className="text-sm text-secondary">{job.service}</p>}
+        {job.service && <p className="text-sm text-secondary-strong">{job.service}</p>}
         <div className="mt-1 flex flex-wrap gap-x-3 text-xs text-muted-foreground">
           {job.city && <span>{job.city}</span>}
           {job.project_date && <span>{fmtDate(job.project_date)}</span>}
@@ -143,7 +145,7 @@ export function JobRow({ job }: { job: Job }) {
           ))}
         </div>
       )}
-      <ArrowUpRight className="h-4 w-4 flex-shrink-0 text-muted-foreground transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-secondary" />
+      <ArrowUpRight className="h-4 w-4 flex-shrink-0 text-muted-foreground transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-secondary-strong" />
     </MotionLink>
   );
 }

@@ -29,22 +29,14 @@ export function TopBar() {
   return (
     <motion.header
       style={{ boxShadow: shadow }}
-      className="sticky top-0 z-40 w-full border-b border-white/10 bg-primary text-primary-foreground"
+      className="on-dark sticky top-0 z-40 w-full border-b border-white/10 bg-primary text-primary-foreground"
     >
       <motion.div
         style={{ height }}
         className="mx-auto flex max-w-7xl items-center justify-between px-4"
       >
         <Link to="/" aria-label={`${SHORT_NAME} home`} className="flex items-center">
-          <motion.img
-            src={LOGO_URL}
-            alt={SHORT_NAME}
-            width={260}
-            whileHover={{ scale: 1.04 }}
-            whileTap={{ scale: 0.97 }}
-            transition={{ type: "spring", stiffness: 400, damping: 20 }}
-            className="h-10 w-auto sm:h-12"
-          />
+          <img src={LOGO_URL} alt={SHORT_NAME} width={260} className="h-10 w-auto sm:h-12" />
         </Link>
         <nav className="flex items-center gap-1 sm:gap-2">
           <Button asChild variant="ghost" size="sm" className={navBtn}>
@@ -102,7 +94,7 @@ export function Footer() {
     <footer className="mt-auto border-t border-border bg-gradient-to-b from-background to-muted/60 py-8">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 text-sm text-muted-foreground">
         <span className="flex items-center gap-2">
-          <Droplets className="h-4 w-4 text-secondary" />
+          <Droplets className="h-4 w-4 text-secondary-strong" />
           {FOOTER_COPYRIGHT}
         </span>
         <motion.span whileHover={{ rotate: 20, scale: 1.15 }}>
