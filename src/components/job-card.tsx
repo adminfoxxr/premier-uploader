@@ -1,5 +1,6 @@
-import { Link } from "@tanstack/react-router";
-import { MapPin, Calendar, Wrench } from "lucide-react";
+import { createLink } from "@tanstack/react-router";
+import { MapPin, Calendar, Wrench, ArrowUpRight, Images } from "lucide-react";
+import { motion } from "motion/react";
 import type { Job } from "@/lib/types";
 
 function fmtDate(s: string | null) {
@@ -15,37 +16,57 @@ function fmtDate(s: string | null) {
   }
 }
 
-export function JobCard({ job, columns = 3 }: { job: Job; columns?: number }) {
+const MotionLink = createLink(motion.a);
+
+const cardVariants = {
+  hidden: { opacity: 0, y: 24, scale: 0.97 },
+  show: { opacity: 1, y: 0, scale: 1, transition: { type: "spring", stiffness: 260, damping: 24 } },
+  exit: { opacity: 0, scale: 0.95, transition: { duration: 0.15 } },
+} as const;
+
+export function JobCard({ job }: { job: Job }) {
   const cover = job.media?.[0];
+  const mediaCount = job.media?.length ?? 0;
   return (
-    <Link
+    <MotionLink
       to="/projects/$id"
       params={{ id: job.id }}
-      className="group block overflow-hidden rounded-lg border border-border bg-card shadow-sm transition-all hover:shadow-md hover:border-secondary"
+      layout
+      variants={cardVariants}
+      whileHover={{ y: -6 }}
+      whileTap={{ scale: 0.98 }}
+      transition={{ type: "spring", stiffness: 300, damping: 22 }}
+      className="group relative block overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition-[box-shadow,border-color] duration-300 hover:border-secondary/60 hover:shadow-xl hover:shadow-secondary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
     >
-      <div
-        className="aspect-video w-full overflow-hidden bg-muted"
-        style={{ gridColumn: `span ${Math.min(columns, 4)}` }}
-      >
+      <div className="relative aspect-video w-full overflow-hidden bg-muted">
         {cover ? (
           cover.type.startsWith("image") ? (
             <img
               src={cover.url}
               alt={job.title}
               loading="lazy"
-              className="h-full w-full object-cover transition-transform group-hover:scale-105"
+              className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
             />
           ) : (
             <video src={cover.url} className="h-full w-full object-cover" muted />
           )
         ) : (
-          <div className="flex h-full w-full items-center justify-center bg-secondary/20 text-secondary">
-            <Wrench className="h-10 w-10" />
+          <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-secondary/15 via-muted to-accent/15 text-secondary">
+            <Wrench className="h-10 w-10 transition-transform duration-500 group-hover:rotate-[-20deg] group-hover:scale-110" />
           </div>
         )}
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-primary/70 via-primary/0 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+        {mediaCount > 1 && (
+          <span className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-full bg-primary/75 px-2 py-0.5 text-xs font-medium text-white backdrop-blur">
+            <Images className="h-3 w-3" /> {mediaCount}
+          </span>
+        )}
+        <span className="absolute bottom-3 right-3 flex h-9 w-9 translate-y-3 items-center justify-center rounded-full bg-accent text-accent-foreground opacity-0 shadow-lg transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+          <ArrowUpRight className="h-4 w-4" />
+        </span>
       </div>
       <div className="p-4">
-        <h3 className="font-heading text-base font-semibold text-foreground line-clamp-1">
+        <h3 className="font-heading text-base font-semibold text-foreground line-clamp-1 transition-colors group-hover:text-secondary">
           {job.title}
         </h3>
         {job.service && <p className="mt-1 text-sm font-medium text-secondary">{job.service}</p>}
@@ -66,7 +87,7 @@ export function JobCard({ job, columns = 3 }: { job: Job; columns?: number }) {
             {job.tags.slice(0, 4).map((t) => (
               <span
                 key={t}
-                className="rounded-full bg-secondary/15 px-2 py-0.5 text-xs text-secondary-foreground"
+                className="rounded-full bg-secondary/10 px-2 py-0.5 text-xs text-secondary-foreground ring-1 ring-secondary/20 transition-colors group-hover:bg-secondary/20"
               >
                 {t}
               </span>
@@ -74,25 +95,28 @@ export function JobCard({ job, columns = 3 }: { job: Job; columns?: number }) {
           </div>
         )}
       </div>
-    </Link>
+    </MotionLink>
   );
 }
 
 export function JobRow({ job }: { job: Job }) {
   const cover = job.media?.[0];
   return (
-    <Link
+    <MotionLink
       to="/projects/$id"
       params={{ id: job.id }}
-      className="flex items-center gap-4 border-b border-border p-4 transition-colors hover:bg-accent/40"
+      layout
+      variants={cardVariants}
+      whileHover={{ x: 4 }}
+      className="group flex items-center gap-4 border-b border-border p-4 transition-colors last:border-b-0 hover:bg-secondary/5"
     >
-      <div className="h-16 w-24 flex-shrink-0 overflow-hidden rounded bg-muted">
+      <div className="h-16 w-24 flex-shrink-0 overflow-hidden rounded-lg bg-muted">
         {cover && cover.type.startsWith("image") ? (
           <img
             src={cover.url}
             alt={job.title}
             loading="lazy"
-            className="h-full w-full object-cover"
+            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
           />
         ) : (
           <div className="flex h-full w-full items-center justify-center text-secondary">
@@ -101,7 +125,9 @@ export function JobRow({ job }: { job: Job }) {
         )}
       </div>
       <div className="min-w-0 flex-1">
-        <h3 className="font-heading font-semibold text-foreground line-clamp-1">{job.title}</h3>
+        <h3 className="font-heading font-semibold text-foreground line-clamp-1 transition-colors group-hover:text-secondary">
+          {job.title}
+        </h3>
         {job.service && <p className="text-sm text-secondary">{job.service}</p>}
         <div className="mt-1 flex flex-wrap gap-x-3 text-xs text-muted-foreground">
           {job.city && <span>{job.city}</span>}
@@ -117,6 +143,7 @@ export function JobRow({ job }: { job: Job }) {
           ))}
         </div>
       )}
-    </Link>
+      <ArrowUpRight className="h-4 w-4 flex-shrink-0 text-muted-foreground transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-secondary" />
+    </MotionLink>
   );
 }
