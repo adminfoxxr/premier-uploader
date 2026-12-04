@@ -5,7 +5,7 @@ import { toast } from "sonner";
 import { Trash2 } from "lucide-react";
 import { adminListFeedback, adminDeleteFeedback } from "@/lib/admin.functions";
 import { useAuth } from "@/lib/auth-context";
-import { Button } from "@/components/ui/button";
+import { fmtDate } from "@/lib/utils";
 import {
   Table,
   TableBody,
@@ -14,6 +14,14 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import {
+  AdminCard,
+  AdminSection,
+  ConfirmButton,
+  EmptyState,
+  QueryError,
+  TableSkeleton,
+} from "@/components/admin-ui";
 
 export const Route = createFileRoute("/admin/feedback")({
   component: AdminFeedback,
@@ -28,65 +36,99 @@ function AdminFeedback() {
   const listFn = useServerFn(adminListFeedback);
   const deleteFn = useServerFn(adminDeleteFeedback);
 
-  const { data, isLoading } = useQuery({
+  const q = useQuery({
     queryKey: ["admin-feedback"],
     queryFn: () => listFn({ data: { passcode: adminPasscode! } }),
     enabled: !!adminPasscode,
   });
 
-  const feedback = data ?? [];
+  const feedback = q.data ?? [];
 
   const onDelete = async (id: string) => {
     try {
       await deleteFn({ data: { passcode: adminPasscode!, id } });
-      toast.success("Deleted.");
-      qc.invalidateQueries({ queryKey: ["admin-feedback"] });
+      toast.success("Feedback deleted.");
+      await qc.invalidateQueries({ queryKey: ["admin-feedback"] });
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Failed");
+      toast.error(err instanceof Error ? err.message : "Couldn't delete the feedback.");
     }
   };
 
   return (
-    <div>
-      <h2 className="font-heading text-xl font-semibold text-foreground">Feedback</h2>
-      {isLoading ? (
-        <div className="mt-4 h-40 animate-pulse rounded-lg bg-muted" />
+    <AdminSection
+      title="Feedback"
+      description={
+        q.data ? `${feedback.length} message${feedback.length === 1 ? "" : "s"}` : undefined
+      }
+    >
+      {q.isError ? (
+        <QueryError error={q.error} onRetry={() => q.refetch()} />
+      ) : q.isLoading ? (
+        <TableSkeleton />
       ) : feedback.length === 0 ? (
-        <p className="mt-2 text-sm text-muted-foreground">No feedback yet.</p>
+        <EmptyState>No feedback yet.</EmptyState>
       ) : (
-        <div className="mt-4 overflow-hidden rounded-lg border border-border">
+        <AdminCard>
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Name</TableHead>
-                <TableHead>Email</TableHead>
+                <TableHead>From</TableHead>
                 <TableHead>Category</TableHead>
                 <TableHead>Message</TableHead>
                 <TableHead>Date</TableHead>
-                <TableHead></TableHead>
+                <TableHead>
+                  <span className="sr-only">Actions</span>
+                </TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {feedback.map((f) => (
-                <TableRow key={f.id}>
-                  <TableCell>{f.name ?? "—"}</TableCell>
-                  <TableCell className="text-sm">{f.email ?? "—"}</TableCell>
-                  <TableCell>{f.category ?? "—"}</TableCell>
-                  <TableCell className="max-w-xs text-sm">{f.message ?? ""}</TableCell>
-                  <TableCell className="text-sm text-muted-foreground">
-                    {new Date(f.created_at).toLocaleDateString()}
+                <TableRow key={f.id} className="align-top">
+                  <TableCell>
+                    <p className="font-medium text-foreground">{f.name || "Anonymous"}</p>
+                    {f.email && (
+                      <a
+                        href={`mailto:${f.email}`}
+                        className="text-sm text-secondary-strong underline-offset-2 hover:underline"
+                      >
+                        {f.email}
+                      </a>
+                    )}
                   </TableCell>
                   <TableCell>
-                    <Button variant="ghost" size="sm" onClick={() => onDelete(f.id)}>
-                      <Trash2 className="h-3 w-3" />
-                    </Button>
+                    {f.category ? (
+                      <span className="rounded-full bg-secondary/15 px-2 py-0.5 text-xs font-medium capitalize text-secondary-foreground">
+                        {f.category}
+                      </span>
+                    ) : (
+                      "—"
+                    )}
+                  </TableCell>
+                  <TableCell className="min-w-[16rem] max-w-md whitespace-pre-wrap break-words text-sm">
+                    {f.message ?? ""}
+                  </TableCell>
+                  <TableCell className="whitespace-nowrap text-sm text-muted-foreground">
+                    {fmtDate(f.created_at)}
+                  </TableCell>
+                  <TableCell className="text-right">
+                    <ConfirmButton
+                      variant="ghost"
+                      size="sm"
+                      aria-label="Delete feedback"
+                      className="text-red-700 hover:bg-destructive/10 hover:text-red-800"
+                      title="Delete this feedback?"
+                      description="This message will be permanently removed."
+                      onConfirm={() => onDelete(f.id)}
+                    >
+                      <Trash2 className="h-3.5 w-3.5" />
+                    </ConfirmButton>
                   </TableCell>
                 </TableRow>
               ))}
             </TableBody>
           </Table>
-        </div>
+        </AdminCard>
       )}
-    </div>
+    </AdminSection>
   );
 }

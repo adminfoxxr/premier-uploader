@@ -1,8 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useQuery } from "@tanstack/react-query";
+import { RefreshCw } from "lucide-react";
 import { adminListErrorLogs } from "@/lib/admin.functions";
 import { useAuth } from "@/lib/auth-context";
+import { fmtDate } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
 import {
   Table,
   TableBody,
@@ -11,6 +14,13 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import {
+  AdminCard,
+  AdminSection,
+  EmptyState,
+  QueryError,
+  TableSkeleton,
+} from "@/components/admin-ui";
 
 export const Route = createFileRoute("/admin/error-logs")({
   component: AdminErrorLogs,
@@ -22,24 +32,38 @@ export const Route = createFileRoute("/admin/error-logs")({
 function AdminErrorLogs() {
   const { adminPasscode } = useAuth();
   const listFn = useServerFn(adminListErrorLogs);
-  const { data, isLoading } = useQuery({
+  const q = useQuery({
     queryKey: ["admin-error-logs"],
     queryFn: () => listFn({ data: { passcode: adminPasscode! } }),
     enabled: !!adminPasscode,
   });
 
-  const logs = data ?? [];
+  const logs = q.data ?? [];
 
   return (
-    <div>
-      <h2 className="font-heading text-xl font-semibold text-foreground">Error logs</h2>
-      <p className="mt-1 text-sm text-muted-foreground">Read-only.</p>
-      {isLoading ? (
-        <div className="mt-4 h-40 animate-pulse rounded-lg bg-muted" />
+    <AdminSection
+      title="Error logs"
+      description="Read-only record of errors captured in the app."
+      actions={
+        <Button
+          variant="outline"
+          size="sm"
+          className="rounded-xl"
+          disabled={q.isFetching}
+          onClick={() => q.refetch()}
+        >
+          <RefreshCw className={`mr-1 h-4 w-4 ${q.isFetching ? "animate-spin" : ""}`} /> Refresh
+        </Button>
+      }
+    >
+      {q.isError ? (
+        <QueryError error={q.error} onRetry={() => q.refetch()} />
+      ) : q.isLoading ? (
+        <TableSkeleton />
       ) : logs.length === 0 ? (
-        <p className="mt-4 text-sm text-muted-foreground">No errors logged.</p>
+        <EmptyState>No errors logged.</EmptyState>
       ) : (
-        <div className="mt-4 overflow-hidden rounded-lg border border-border">
+        <AdminCard>
           <Table>
             <TableHeader>
               <TableRow>
@@ -50,30 +74,45 @@ function AdminErrorLogs() {
               </TableRow>
             </TableHeader>
             <TableBody>
-              {logs.map((log) => (
-                <TableRow key={log.id}>
-                  <TableCell>
-                    <span
-                      className={`rounded-full px-2 py-0.5 text-xs ${
-                        log.severity === "error"
-                          ? "bg-destructive/15 text-destructive"
-                          : "bg-secondary/15 text-secondary-foreground"
-                      }`}
-                    >
-                      {log.severity ?? "error"}
-                    </span>
-                  </TableCell>
-                  <TableCell className="text-sm">{log.route ?? "—"}</TableCell>
-                  <TableCell className="max-w-md text-sm">{log.message ?? ""}</TableCell>
-                  <TableCell className="text-sm text-muted-foreground">
-                    {new Date(log.created_at).toLocaleString()}
-                  </TableCell>
-                </TableRow>
-              ))}
+              {logs.map((log) => {
+                const severity = log.severity ?? "error";
+                return (
+                  <TableRow key={log.id} className="align-top">
+                    <TableCell>
+                      <span
+                        className={`rounded-full px-2 py-0.5 text-xs font-medium capitalize ${
+                          severity === "error"
+                            ? "bg-destructive/10 text-red-800"
+                            : "bg-secondary/15 text-secondary-foreground"
+                        }`}
+                      >
+                        {severity}
+                      </span>
+                    </TableCell>
+                    <TableCell className="font-mono text-xs">{log.route ?? "—"}</TableCell>
+                    <TableCell className="min-w-[16rem] max-w-xl break-words text-sm">
+                      {log.message ?? ""}
+                      {log.stack && (
+                        <details className="mt-1">
+                          <summary className="cursor-pointer text-xs text-secondary-strong">
+                            Stack trace
+                          </summary>
+                          <pre className="mt-1 max-h-48 overflow-auto whitespace-pre-wrap rounded-lg bg-muted p-2 text-xs text-foreground">
+                            {log.stack}
+                          </pre>
+                        </details>
+                      )}
+                    </TableCell>
+                    <TableCell className="whitespace-nowrap text-sm text-muted-foreground">
+                      {fmtDate(log.created_at, true)}
+                    </TableCell>
+                  </TableRow>
+                );
+              })}
             </TableBody>
           </Table>
-        </div>
+        </AdminCard>
       )}
-    </div>
+    </AdminSection>
   );
 }

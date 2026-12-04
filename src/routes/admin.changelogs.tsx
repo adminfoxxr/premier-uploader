@@ -3,6 +3,8 @@ import { useServerFn } from "@tanstack/react-start";
 import { useQuery } from "@tanstack/react-query";
 import { adminListChangelogs } from "@/lib/admin.functions";
 import { useAuth } from "@/lib/auth-context";
+import { fmtDate } from "@/lib/utils";
+import { AdminSection, EmptyState, QueryError } from "@/components/admin-ui";
 
 export const Route = createFileRoute("/admin/changelogs")({
   component: AdminChangelogs,
@@ -14,45 +16,49 @@ export const Route = createFileRoute("/admin/changelogs")({
 function AdminChangelogs() {
   const { adminPasscode } = useAuth();
   const listFn = useServerFn(adminListChangelogs);
-  const { data, isLoading } = useQuery({
+  const q = useQuery({
     queryKey: ["admin-changelogs"],
     queryFn: () => listFn({ data: { passcode: adminPasscode! } }),
     enabled: !!adminPasscode,
   });
 
-  const logs = data ?? [];
+  const logs = q.data ?? [];
 
   return (
-    <div>
-      <h2 className="font-heading text-xl font-semibold text-foreground">Changelogs</h2>
-      <p className="mt-1 text-sm text-muted-foreground">Read-only history of the app.</p>
-      {isLoading ? (
-        <div className="mt-4 h-40 animate-pulse rounded-lg bg-muted" />
+    <AdminSection title="Changelogs" description="Read-only history of app updates.">
+      {q.isError ? (
+        <QueryError error={q.error} onRetry={() => q.refetch()} />
+      ) : q.isLoading ? (
+        <div className="skeleton-shimmer h-40 rounded-2xl" />
       ) : logs.length === 0 ? (
-        <p className="mt-4 text-sm text-muted-foreground">No changelogs.</p>
+        <EmptyState>No changelogs yet.</EmptyState>
       ) : (
-        <ol className="mt-6 space-y-6 border-l border-border pl-6">
+        <ol className="max-w-3xl space-y-4 border-l-2 border-border pl-6">
           {logs.map((log) => (
             <li key={log.id} className="relative">
-              <span className="absolute -left-[31px] top-1.5 h-3 w-3 rounded-full border-2 border-background bg-primary" />
-              <div className="flex items-center gap-2">
-                <p className="font-heading font-semibold text-foreground">{log.title}</p>
-                {log.version && (
-                  <span className="rounded-full bg-secondary/15 px-2 py-0.5 text-xs text-secondary-foreground">
-                    {log.version}
+              <span className="absolute -left-[33px] top-5 h-4 w-4 rounded-full border-4 border-background bg-secondary-strong" />
+              <div className="rounded-2xl border border-border bg-card p-4 shadow-sm">
+                <div className="flex flex-wrap items-center gap-2">
+                  <p className="font-heading font-semibold text-foreground">{log.title}</p>
+                  {log.version && (
+                    <span className="rounded-full bg-secondary/15 px-2 py-0.5 text-xs font-medium text-secondary-foreground">
+                      {log.version}
+                    </span>
+                  )}
+                  <span className="ml-auto text-xs text-muted-foreground">
+                    {fmtDate(log.created_at)}
                   </span>
+                </div>
+                {log.description && (
+                  <p className="mt-2 whitespace-pre-wrap text-sm text-foreground/80">
+                    {log.description}
+                  </p>
                 )}
               </div>
-              <p className="text-xs text-muted-foreground">
-                {new Date(log.created_at).toLocaleDateString()}
-              </p>
-              {log.description && (
-                <p className="mt-1 text-sm text-foreground/80">{log.description}</p>
-              )}
             </li>
           ))}
         </ol>
       )}
-    </div>
+    </AdminSection>
   );
 }

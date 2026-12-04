@@ -31,3 +31,6 @@ src/tailwind.config.vibe.json
 *.njsproj
 *.sln
 *.sw?
+
+# Local-only secrets (e.g. ADMIN_PASSCODE for testing /admin)
+.env.local
