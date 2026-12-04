@@ -11,6 +11,7 @@ import { useEffect, type ReactNode } from "react";
 import { Toaster } from "@/components/ui/sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { AuthProvider } from "@/lib/auth-context";
+import { MotionConfig } from "motion/react";
 import { APP_NAME } from "@/lib/app-config";
 
 import appCss from "../styles.css?url";
@@ -145,7 +146,10 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <AuthProvider>
-        <Outlet />
+        {/* Honour the OS "reduce motion" setting for every animation in the app */}
+        <MotionConfig reducedMotion="user">
+          <Outlet />
+        </MotionConfig>
         <Toaster richColors position="top-right" />
       </AuthProvider>
     </QueryClientProvider>

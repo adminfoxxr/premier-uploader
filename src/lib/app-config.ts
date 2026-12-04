@@ -5,6 +5,8 @@ export const SHORT_NAME = "H2O Detections";
 export const NAME_SUFFIX = " Project Archive";
 export const INDUSTRY = "Leak Detection";
 export const YEAR = "2026";
+export const LOGO_URL =
+  "https://files.leadconnectorhq.com/file/6b0d8ca0fe663b28164c8dff/h2o-detections-horizontal-logo-260x.webp";
 export const ADMIN_EMAIL = "admin@foxxr.com";
 
 export const MEDIA_STORAGE_URL =
