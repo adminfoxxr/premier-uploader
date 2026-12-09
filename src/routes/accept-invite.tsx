@@ -2,7 +2,11 @@ import { createFileRoute, useNavigate, useSearch } from "@tanstack/react-router"
 import { useServerFn } from "@tanstack/react-start";
 import { useState, useEffect } from "react";
 import { toast } from "sonner";
-import { getInvitationByToken, acceptInvitation } from "@/lib/invitations.functions";
+import {
+  getInvitationByToken,
+  acceptInvitation,
+  type InvitationLookup,
+} from "@/lib/invitations.functions";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -25,8 +29,9 @@ function AcceptInvite() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
-  const [invite, setInvite] = useState<any>(null);
+  const [invite, setInvite] = useState<InvitationLookup | null>(null);
   const [checked, setChecked] = useState(false);
+  const [lookupError, setLookupError] = useState(false);
   const getFn = useServerFn(getInvitationByToken);
   const acceptFn = useServerFn(acceptInvitation);
 
@@ -35,11 +40,13 @@ function AcceptInvite() {
       setChecked(true);
       return;
     }
-    getFn({ data: { token } }).then((r) => {
-      setInvite(r);
-      if (r) setEmail(r.email);
-      setChecked(true);
-    });
+    getFn({ data: { token } })
+      .then((r) => {
+        setInvite(r);
+        if (r) setEmail(r.email);
+      })
+      .catch(() => setLookupError(true))
+      .finally(() => setChecked(true));
   }, [token]);
 
   const onSubmit = async (e: React.FormEvent) => {
@@ -72,7 +79,11 @@ function AcceptInvite() {
           <CardDescription>Set a password to activate your technician account.</CardDescription>
         </CardHeader>
         <CardContent>
-          {!invite ? (
+          {lookupError ? (
+            <p className="text-sm text-destructive">
+              We couldn't check this invitation right now. Please try again in a moment.
+            </p>
+          ) : !invite ? (
             <p className="text-sm text-destructive">
               This invitation is invalid, expired, or has been revoked.
             </p>

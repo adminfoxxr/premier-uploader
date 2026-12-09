@@ -101,30 +101,36 @@ export const sendPasswordReset = createServerFn({ method: "POST" })
     return { ok: true };
   });
 
+// What the public /accept-invite page is allowed to see about an invitation.
+export type InvitationLookup = Pick<Invitation, "email" | "status" | "expires_at">;
+
+// Public (token-holder) access goes through the service-role client on the
+// server only. The invitations table has no anon/authenticated SELECT policy,
+// so the public key can't list rows (emails and tokens).
+async function findInvitationByToken(token: string) {
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  const { data: row, error } = await supabaseAdmin
+    .from("invitations")
+    .select("id, email, status, expires_at")
+    .eq("token", token)
+    .maybeSingle();
+  if (error) throw new Error(error.message);
+  return { supabaseAdmin, row };
+}
+
 // Public: look up an invitation by token (for /accept-invite).
 export const getInvitationByToken = createServerFn({ method: "GET" })
-  .validator((data) => z.object({ token: z.string() }).parse(data))
-  .handler(async ({ data }) => {
-    const { createClient } = await import("@supabase/supabase-js");
-    const url = process.env["SUPABASE_URL"];
-    const key = process.env["SUPABASE_PUBLISHABLE_KEY"];
-    if (!url || !key) throw new Error("Cloud env not configured");
-    const client = createClient(url, key, {
-      auth: { persistSession: false, autoRefreshToken: false },
-    });
-    const { data: row, error } = await client
-      .from("invitations")
-      .select("*")
-      .eq("token", data.token)
-      .maybeSingle();
-    if (error) throw new Error(error.message);
+  .validator((data) => z.object({ token: z.string().min(1).max(200) }).parse(data))
+  .handler(async ({ data }): Promise<InvitationLookup | null> => {
+    const { supabaseAdmin, row } = await findInvitationByToken(data.token);
     if (!row) return null;
+    let status = row.status as Invitation["status"];
     // Expire if past expires_at.
-    if (row.status === "pending" && new Date(row.expires_at).getTime() < Date.now()) {
-      await client.from("invitations").update({ status: "expired" }).eq("id", row.id);
-      row.status = "expired";
+    if (status === "pending" && new Date(row.expires_at).getTime() < Date.now()) {
+      await supabaseAdmin.from("invitations").update({ status: "expired" }).eq("id", row.id);
+      status = "expired";
     }
-    return row as Invitation;
+    return { email: row.email, status, expires_at: row.expires_at };
   });
 
 // Public: accept an invitation — set password for the invited user.
@@ -132,13 +138,20 @@ export const acceptInvitation = createServerFn({ method: "POST" })
   .validator((data) =>
     z
       .object({
-        token: z.string(),
+        token: z.string().min(1).max(200),
         email: z.string().email(),
         password: z.string().min(8).max(128),
       })
       .parse(data),
   )
   .handler(async ({ data }) => {
+    const { row } = await findInvitationByToken(data.token);
+    if (!row) throw new Error("Invitation not found.");
+    if (!safeEqual(row.email, data.email)) throw new Error("Email does not match this invitation.");
+    if (row.status !== "pending") throw new Error(`Invitation is ${row.status}.`);
+    if (new Date(row.expires_at).getTime() < Date.now()) throw new Error("Invitation has expired.");
+
+    // Anon client for auth calls only (no table access).
     const { createClient } = await import("@supabase/supabase-js");
     const url = process.env["SUPABASE_URL"];
     const key = process.env["SUPABASE_PUBLISHABLE_KEY"];
@@ -146,16 +159,6 @@ export const acceptInvitation = createServerFn({ method: "POST" })
     const client = createClient(url, key, {
       auth: { persistSession: false, autoRefreshToken: false },
     });
-    const { data: row, error: lookupErr } = await client
-      .from("invitations")
-      .select("*")
-      .eq("token", data.token)
-      .maybeSingle();
-    if (lookupErr) throw new Error(lookupErr.message);
-    if (!row) throw new Error("Invitation not found.");
-    if (!safeEqual(row.email, data.email)) throw new Error("Email does not match this invitation.");
-    if (row.status !== "pending") throw new Error(`Invitation is ${row.status}.`);
-    if (new Date(row.expires_at).getTime() < Date.now()) throw new Error("Invitation has expired.");
 
     // Sign in / set password. The user was created by the invite email; we
     // verify by signing in with the new password (Cloud requires the user
@@ -191,7 +194,8 @@ export const acceptInvitation = createServerFn({ method: "POST" })
     const { error: markErr } = await supabaseAdmin
       .from("invitations")
       .update({ status: "accepted", accepted_at: new Date().toISOString() })
-      .eq("id", row.id);
+      .eq("id", row.id)
+      .eq("status", "pending");
     if (markErr) throw new Error(markErr.message);
 
     return { ok: true };
