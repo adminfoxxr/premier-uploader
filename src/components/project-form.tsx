@@ -9,8 +9,8 @@ import {
   CITY_PLACE,
   DESC_PLACE,
   TESTIMONIAL_PLACE,
-  TAG_SUGGESTIONS,
 } from "@/lib/app-config";
+import { useFormOptions } from "@/lib/use-form-options";
 import type { MediaItem, Job } from "@/lib/types";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -84,6 +84,10 @@ export function ProjectForm({
 }) {
   const [values, setValues] = useState<ProjectFormValues>(initial ?? emptyValues());
   const [tagInput, setTagInput] = useState("");
+  // Shared lists from Settings → Services & tags.
+  const options = useFormOptions().data;
+  const serviceOptions = options?.services ?? SERVICE_SUGGESTIONS;
+  const tagOptions = options?.tags ?? [];
   const uploadFn = useServerFn(uploadMedia);
   const deleteFn = useServerFn(deleteMedia);
   const fileRef = useRef<HTMLInputElement>(null);
@@ -246,7 +250,7 @@ export function ProjectForm({
             onChange={(e) => set("service", e.target.value)}
           />
           <datalist id="service-suggestions">
-            {SERVICE_SUGGESTIONS.map((s) => (
+            {serviceOptions.map((s) => (
               <option key={s} value={s} />
             ))}
           </datalist>
@@ -337,16 +341,18 @@ export function ProjectForm({
           </Button>
         </div>
         <div className="flex flex-wrap gap-1.5">
-          {TAG_SUGGESTIONS.filter((t) => !values.tags.includes(t)).map((t) => (
-            <button
-              key={t}
-              type="button"
-              onClick={() => addTag(t)}
-              className="rounded-full border border-border px-2 py-0.5 text-xs text-muted-foreground hover:bg-accent"
-            >
-              + {t}
-            </button>
-          ))}
+          {tagOptions
+            .filter((t) => !values.tags.includes(t))
+            .map((t) => (
+              <button
+                key={t}
+                type="button"
+                onClick={() => addTag(t)}
+                className="rounded-full border border-border px-2 py-0.5 text-xs text-muted-foreground hover:bg-accent"
+              >
+                + {t}
+              </button>
+            ))}
         </div>
       </div>
 

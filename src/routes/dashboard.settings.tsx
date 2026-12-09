@@ -2,17 +2,20 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useQuery } from "@tanstack/react-query";
 import { getMyProfile } from "@/lib/users.functions";
+import { updateFormOptions } from "@/lib/form-options.functions";
+import { FormOptionsEditor } from "@/components/form-options-editor";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 export const Route = createFileRoute("/dashboard/settings")({
   component: DashboardSettings,
   head: () => ({
-    meta: [{ title: "Profile settings — H2O Detections' Project Archive" }],
+    meta: [{ title: "Settings — H2O Detections' Project Archive" }],
   }),
 });
 
 function DashboardSettings() {
   const profileFn = useServerFn(getMyProfile);
+  const saveOptionsFn = useServerFn(updateFormOptions);
   const { data: profile, isLoading } = useQuery({
     queryKey: ["my-profile"],
     queryFn: () => profileFn(),
@@ -20,7 +23,7 @@ function DashboardSettings() {
 
   return (
     <div>
-      <h1 className="font-heading text-2xl font-bold text-foreground">Profile settings</h1>
+      <h1 className="font-heading text-2xl font-bold text-foreground">Settings</h1>
       <Card className="mt-6 max-w-md">
         <CardHeader>
           <CardTitle>Account</CardTitle>
@@ -42,6 +45,16 @@ function DashboardSettings() {
           )}
         </CardContent>
       </Card>
+
+      <section className="mt-10">
+        <h2 className="font-heading text-xl font-semibold text-foreground">Services &amp; tags</h2>
+        <p className="mt-1 text-sm text-muted-foreground">
+          Shared with the whole team: these are offered whenever anyone uploads or edits a job.
+        </p>
+        <div className="mt-4">
+          <FormOptionsEditor save={(data) => saveOptionsFn({ data })} />
+        </div>
+      </section>
     </div>
   );
 }

@@ -23,6 +23,7 @@ export const FOOTER_COPYRIGHT = `© ${YEAR} ${SHORT_NAME} — ${NAME_SUFFIX}`;
 
 // Form placeholders (leak-detection niche)
 export const JOB_NAME_PLACE = "e.g. Slab leak detection — Henderson residence";
+// Default Services list, used until someone saves one in Settings → Services & tags.
 export const SERVICE_SUGGESTIONS = [
   "Slab leak detection",
   "Pool & spa leak detection",
@@ -36,5 +37,3 @@ export const DESC_PLACE =
   "e.g. Performed acoustic listening along the slab, traced the leak to the master bath supply line, marked the spot for the plumber.";
 export const TESTIMONIAL_PLACE =
   'e.g. "Found the leak in under an hour and saved us from tearing up the whole floor." — M. Henderson';
-// Preset tag chips on the upload form. Empty = no presets; technicians add their own.
-export const TAG_SUGGESTIONS: string[] = [];

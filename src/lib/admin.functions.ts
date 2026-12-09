@@ -5,6 +5,7 @@ import { verifyPasscode } from "./admin-auth.server";
 import { appOrigin } from "./app-origin.server";
 import { listJobsPublic, getJobPublic, normalizeJobInput, type JobInput } from "./jobs.server";
 import type { Job, Feedback, Invitation, Changelog, ErrorLog } from "./types";
+import { formOptionsSchema, saveFormOptions, type FormOptions } from "./form-options.server";
 
 // All admin functions are gated by the super-admin passcode (ADMIN_PASSCODE)
 // and use the service-role client to bypass RLS. They are NOT behind
@@ -346,3 +347,12 @@ function randomToken(): string {
 }
 
 export { ADMIN_EMAIL };
+
+// Super admin (passcode): edit the shared Services and Tags lists.
+export const adminUpdateFormOptions = createServerFn({ method: "POST" })
+  .validator((data) => formOptionsSchema.extend({ passcode: z.string() }).parse(data))
+  .handler(async ({ data }): Promise<FormOptions> => {
+    checkPasscode(data.passcode);
+    const client = await adminClient();
+    return saveFormOptions(client, { services: data.services, tags: data.tags });
+  });
