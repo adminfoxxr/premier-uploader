@@ -1,5 +1,14 @@
 import { Link, useRouter } from "@tanstack/react-router";
-import { KeyRound, Plus, BookOpen, LogIn, LogOut, Droplets } from "lucide-react";
+import {
+  KeyRound,
+  Plus,
+  BookOpen,
+  LogIn,
+  LogOut,
+  Droplets,
+  LayoutDashboard,
+  Settings,
+} from "lucide-react";
 import { motion, useScroll, useTransform } from "motion/react";
 import { useAuth } from "@/lib/auth-context";
 import { SHORT_NAME, ADMIN_EMAIL, FOOTER_COPYRIGHT, LOGO_URL } from "@/lib/app-config";
@@ -55,16 +64,28 @@ export function TopBar() {
             <>
               <Link
                 to={isAdmin ? "/admin" : "/dashboard"}
-                title={isAdmin ? "Admin" : "Projects"}
-                className="hidden rounded-full bg-white/10 px-3 py-1 text-sm text-primary-foreground/85 transition-colors hover:bg-white/15 hover:text-white sm:inline"
+                aria-label={isAdmin ? "Admin" : "Dashboard"}
+                title={`Signed in as ${isAdmin ? ADMIN_EMAIL : (user?.email ?? "")}`}
+                className="inline-flex items-center gap-1 rounded-full bg-white/10 px-2.5 py-1 text-sm text-primary-foreground/85 transition-colors hover:bg-white/15 hover:text-white sm:px-3"
               >
-                {isAdmin ? ADMIN_EMAIL : user?.email}
+                <LayoutDashboard className="h-4 w-4" />
+                <span className="hidden sm:inline">{isAdmin ? "Admin" : "Dashboard"}</span>
               </Link>
+              <Button asChild variant="ghost" size="sm" className={navBtn}>
+                <Link
+                  to={isAdmin ? "/admin/settings" : "/dashboard/settings"}
+                  aria-label="Settings"
+                >
+                  <Settings className="h-4 w-4 sm:mr-1" />
+                  <span className="hidden sm:inline">Settings</span>
+                </Link>
+              </Button>
               <Button
                 variant="ghost"
                 size="sm"
                 onClick={handleSignOut}
                 aria-label="Sign out"
+                title={`Sign out (${isAdmin ? ADMIN_EMAIL : (user?.email ?? "")})`}
                 className={navBtn}
               >
                 <LogOut className="h-4 w-4" />
