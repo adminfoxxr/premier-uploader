@@ -34,3 +34,6 @@ src/tailwind.config.vibe.json
 
 # Local-only secrets (e.g. ADMIN_PASSCODE for testing /admin)
 .env.local
+
+# Claude Code
+.claude/
