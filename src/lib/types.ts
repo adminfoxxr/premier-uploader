@@ -6,6 +6,8 @@ export type MediaItem = {
   type: string;
   fileId?: string;
   cloudPath?: string;
+  /** Media-library folder the file was uploaded into. */
+  folderId?: string;
 };
 
 export type Job = {

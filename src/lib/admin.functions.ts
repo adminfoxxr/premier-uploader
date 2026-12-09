@@ -78,6 +78,7 @@ const jobInputSchema = z.object({
         type: z.string(),
         fileId: z.string().optional(),
         cloudPath: z.string().optional(),
+        folderId: z.string().optional(),
       }),
     )
     .optional(),

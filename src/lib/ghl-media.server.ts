@@ -16,6 +16,7 @@ export type GhlMediaItem = {
   type: string;
   fileId?: string;
   cloudPath?: string;
+  folderId?: string;
 };
 
 const API = "https://services.leadconnectorhq.com";
@@ -143,6 +144,7 @@ export async function uploadFileToFolder(
     type: file.type,
     ...(json.fileId ? { fileId: json.fileId } : {}),
     cloudPath: [ROOT_FOLDER, folderName, file.name].filter(Boolean).join("/"),
+    folderId,
   };
 }
 

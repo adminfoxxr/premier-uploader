@@ -145,11 +145,14 @@ export function ProjectForm({
   // Upload pending files into Projects/<job name>. Files that upload move into
   // values.media right away, so a retry after a failure doesn't re-upload them.
   const uploadPending = async (): Promise<MediaItem[] | null> => {
-    const folder = values.title.trim();
+    // Reuse the folder the job's files are already in, even if the job has
+    // been renamed since; a new job's folder is named after its title.
+    const existing = jobFolder(values.media);
+    const folder = existing.name ?? values.title.trim();
     const uploaded: MediaItem[] = [];
-    // The first upload finds/creates the job's folder; the rest reuse its id
-    // so a batch can't create duplicate folders.
-    let folderId: string | undefined;
+    // The first upload finds/creates the folder; the rest reuse its id so a
+    // batch can't create duplicate folders.
+    let folderId: string | undefined = existing.id;
     setProgress({ done: 0, total: pending.length });
     try {
       for (const [i, p] of pending.entries()) {
@@ -472,6 +475,18 @@ function MediaTile({
       </button>
     </div>
   );
+}
+
+// The media-library folder a job's saved files live in: its id when known,
+// otherwise its name from cloudPath ("Projects/<folder>/<file>"), which is
+// all that files uploaded before folder ids were stored have.
+function jobFolder(media: MediaItem[]): { id?: string; name?: string } {
+  const withId = media.find((m) => m.folderId);
+  const fromPath = media
+    .map((m) => m.cloudPath?.split("/"))
+    .find((parts) => parts && parts.length >= 3 && parts[1])?.[1];
+  const name = withId?.cloudPath?.split("/")[1] || fromPath;
+  return { ...(withId?.folderId ? { id: withId.folderId } : {}), ...(name ? { name } : {}) };
 }
 
 function fileToDataUrl(file: File): Promise<string> {

@@ -25,16 +25,22 @@ export const uploadMedia = createServerFn({ method: "POST" })
   )
   .handler(async ({ data }) => {
     const { ensureProjectFolder, uploadFileToFolder } = await import("@/lib/ghl-media.server");
-    const folderId = data.folderId ?? (await ensureProjectFolder(data.folder));
     // Decode base64 data URL to ArrayBuffer.
     const base64 = data.dataUrl.split(",")[1] ?? "";
     const buf = Buffer.from(base64, "base64");
     const ab = buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength);
-    const item = await uploadFileToFolder(
-      folderId,
-      { name: data.fileName, type: data.fileType, data: ab },
-      data.folder,
-    );
+    const file = { name: data.fileName, type: data.fileType, data: ab };
+
+    if (data.folderId) {
+      try {
+        const item = await uploadFileToFolder(data.folderId, file, data.folder);
+        return { item: item as MediaItem, folderId: data.folderId };
+      } catch {
+        // The remembered folder may have been deleted; fall back to a lookup by name.
+      }
+    }
+    const folderId = await ensureProjectFolder(data.folder);
+    const item = await uploadFileToFolder(folderId, file, data.folder);
     return { item: item as MediaItem, folderId };
   });
 
