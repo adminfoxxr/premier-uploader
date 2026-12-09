@@ -103,19 +103,28 @@ export function ProjectForm({
     try {
       const folder = values.title.trim();
       const added: MediaItem[] = [];
-      for (const file of Array.from(files)) {
-        const dataUrl = await fileToDataUrl(file);
-        const item = await uploadFn({
-          data: {
-            fileName: file.name,
-            fileType: file.type || "application/octet-stream",
-            folder,
-            dataUrl,
-          },
-        });
-        added.push(item);
+      // The first upload finds/creates the job's folder; the rest reuse its id
+      // so a batch can't create duplicate folders.
+      let folderId: string | undefined;
+      try {
+        for (const file of Array.from(files)) {
+          const dataUrl = await fileToDataUrl(file);
+          const res = await uploadFn({
+            data: {
+              fileName: file.name,
+              fileType: file.type || "application/octet-stream",
+              folder,
+              ...(folderId ? { folderId } : {}),
+              dataUrl,
+            },
+          });
+          folderId = res.folderId;
+          added.push(res.item);
+        }
+      } finally {
+        // Keep the files that did upload, even if a later one failed.
+        if (added.length > 0) setValues((s) => ({ ...s, media: [...s.media, ...added] }));
       }
-      setValues((s) => ({ ...s, media: [...s.media, ...added] }));
       toast.success(`Uploaded ${added.length} file(s).`);
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Upload failed");

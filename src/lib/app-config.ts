@@ -36,14 +36,5 @@ export const DESC_PLACE =
   "e.g. Performed acoustic listening along the slab, traced the leak to the master bath supply line, marked the spot for the plumber.";
 export const TESTIMONIAL_PLACE =
   'e.g. "Found the leak in under an hour and saved us from tearing up the whole floor." — M. Henderson';
-export const TAG_SUGGESTIONS = [
-  "slab",
-  "pool",
-  "irrigation",
-  "acoustic",
-  "tracing",
-  "underground",
-  "residential",
-  "commercial",
-  "St. Petersburg",
-];
+// Preset tag chips on the upload form. Empty = no presets; technicians add their own.
+export const TAG_SUGGESTIONS: string[] = [];
