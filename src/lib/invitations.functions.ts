@@ -3,6 +3,7 @@ import { z } from "zod";
 import { randomBytes } from "node:crypto";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { safeEqual } from "./admin-auth.server";
+import { appOrigin } from "./app-origin.server";
 import type { Invitation } from "./types";
 
 function newToken() {
@@ -41,8 +42,7 @@ export const createInvitation = createServerFn({ method: "POST" })
 
     // Send the invite email via Cloud Auth Admin API.
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const appUrl = process.env["VITE_SUPABASE_URL"] ?? "";
-    const redirect = `${origin()}/accept-invite?token=${token}`;
+    const redirect = `${appOrigin()}/accept-invite?token=${token}`;
     await supabaseAdmin.auth.admin.inviteUserByEmail(data.email, {
       redirectTo: redirect,
     });
@@ -68,7 +68,7 @@ export const resendInvitation = createServerFn({ method: "POST" })
       .single();
     if (error) throw new Error(error.message);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const redirect = `${origin()}/accept-invite?token=${token}`;
+    const redirect = `${appOrigin()}/accept-invite?token=${token}`;
     await supabaseAdmin.auth.admin.inviteUserByEmail(updated.email, {
       redirectTo: redirect,
     });
@@ -95,7 +95,7 @@ export const sendPasswordReset = createServerFn({ method: "POST" })
   .handler(async ({ data }) => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { error } = await supabaseAdmin.auth.resetPasswordForEmail(data.email, {
-      redirectTo: `${origin()}/set-password`,
+      redirectTo: `${appOrigin()}/set-password`,
     });
     if (error) throw new Error(error.message);
     return { ok: true };
@@ -188,16 +188,11 @@ export const acceptInvitation = createServerFn({ method: "POST" })
 
     // Mark invitation accepted.
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    await supabaseAdmin
+    const { error: markErr } = await supabaseAdmin
       .from("invitations")
       .update({ status: "accepted", accepted_at: new Date().toISOString() })
       .eq("id", row.id);
+    if (markErr) throw new Error(markErr.message);
 
     return { ok: true };
   });
-
-function origin() {
-  return (
-    process.env["VITE_APP_URL"] ?? (typeof window !== "undefined" ? window.location.origin : "")
-  );
-}

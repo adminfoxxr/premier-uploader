@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { ADMIN_EMAIL } from "./app-config";
 import { verifyPasscode } from "./admin-auth.server";
+import { appOrigin } from "./app-origin.server";
 import { listJobsPublic, getJobPublic, normalizeJobInput, type JobInput } from "./jobs.server";
 import type { Job, Feedback, Invitation, Changelog, ErrorLog } from "./types";
 
@@ -181,7 +182,7 @@ export const adminCreateInvitation = createServerFn({ method: "POST" })
       .single();
     if (error) throw new Error(error.message);
     // Send the real invite email via Cloud Auth Admin API.
-    const redirect = `${origin()}/accept-invite?token=${token}`;
+    const redirect = `${appOrigin()}/accept-invite?token=${token}`;
     const { error: inviteErr } = await client.auth.admin.inviteUserByEmail(data.email, {
       redirectTo: redirect,
     });
@@ -219,7 +220,7 @@ export const adminResendInvitation = createServerFn({ method: "POST" })
       .select()
       .single();
     if (error) throw new Error(error.message);
-    const redirect = `${origin()}/accept-invite?token=${token}`;
+    const redirect = `${appOrigin()}/accept-invite?token=${token}`;
     const { error: inviteErr } = await client.auth.admin.inviteUserByEmail(
       (updated as Invitation).email,
       { redirectTo: redirect },
@@ -234,7 +235,7 @@ export const adminSendPasswordReset = createServerFn({ method: "POST" })
     checkPasscode(data.passcode);
     const client = await adminClient();
     const { error } = await client.auth.resetPasswordForEmail(data.email, {
-      redirectTo: `${origin()}/set-password`,
+      redirectTo: `${appOrigin()}/set-password`,
     });
     if (error) throw new Error(error.message);
     return { ok: true };
@@ -338,12 +339,6 @@ function randomToken(): string {
       (crypto as any).randomUUID?.() ??
       Math.random().toString(36).slice(2) + Date.now().toString(36)
     ).replace(/-/g, "") + Math.random().toString(36).slice(2)
-  );
-}
-
-function origin(): string {
-  return (
-    process.env["VITE_APP_URL"] ?? (typeof window !== "undefined" ? window.location.origin : "")
   );
 }
 
