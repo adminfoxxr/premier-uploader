@@ -4,7 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { toast } from "sonner";
 import { getJob, updateJob } from "@/lib/jobs.functions";
-import { ProjectForm, projectToValues } from "@/components/project-form";
+import { ProjectForm, projectToValues, type ProjectFormValues } from "@/components/project-form";
 import { PageShell } from "@/components/layout";
 import { useAuth } from "@/lib/auth-context";
 import { SignInRequired } from "@/components/sign-in-required";
@@ -44,7 +44,7 @@ function DashboardEditProject() {
     );
   }
 
-  const onSubmit = async (values: any) => {
+  const onSubmit = async (values: ProjectFormValues) => {
     setSubmitting(true);
     try {
       await updateFn({
@@ -64,8 +64,10 @@ function DashboardEditProject() {
       });
       toast.success("Project updated!");
       navigate({ to: "/projects/$id", params: { id } });
+      return true;
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Failed to update");
+      return false;
     } finally {
       setSubmitting(false);
     }

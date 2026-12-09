@@ -35,7 +35,7 @@ const STEPS = [
   TAG_SUGGESTIONS.length > 0
     ? `Tag the job so it's easy to search later (e.g. ${TAG_SUGGESTIONS.slice(0, 4).join(", ")}).`
     : "Tag the job so it's easy to search later — type a tag and press Enter.",
-  "Drag in your photos and videos — they upload into the Projects folder, in a sub-folder named after this job.",
+  "Drag in your photos and videos. When you submit, they upload into the Projects folder, in a sub-folder named after this job.",
   "Submit. You'll land on the project page and see a confirmation, then the job appears in the hub.",
 ];
 

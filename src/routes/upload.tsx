@@ -43,8 +43,10 @@ function UploadPage() {
       });
       toast.success("Job created!");
       navigate({ to: "/projects/$id", params: { id: (job as any).id } });
+      return true;
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Failed to create job");
+      return false;
     } finally {
       setSubmitting(false);
     }
