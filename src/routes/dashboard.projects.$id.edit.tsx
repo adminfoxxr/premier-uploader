@@ -7,6 +7,7 @@ import { getJob, updateJob } from "@/lib/jobs.functions";
 import { ProjectForm, projectToValues } from "@/components/project-form";
 import { PageShell } from "@/components/layout";
 import { useAuth } from "@/lib/auth-context";
+import { SignInRequired } from "@/components/sign-in-required";
 
 export const Route = createFileRoute("/dashboard/projects/$id/edit")({
   component: DashboardEditProject,
@@ -30,13 +31,7 @@ function DashboardEditProject() {
   });
 
   if (!user) {
-    return (
-      <PageShell>
-        <div className="mx-auto max-w-md px-4 py-20 text-center">
-          <h1 className="font-heading text-2xl font-bold text-foreground">Sign in required</h1>
-        </div>
-      </PageShell>
-    );
+    return <SignInRequired message="You need a technician account to edit your projects." />;
   }
 
   if (isLoading || !job) {

@@ -14,6 +14,7 @@ import { Route as AcceptInviteRouteImport } from './routes/accept-invite'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as HowToUseRouteImport } from './routes/how-to-use'
+import { Route as LoginRouteImport } from './routes/login'
 import { Route as SetPasswordRouteImport } from './routes/set-password'
 import { Route as UploadRouteImport } from './routes/upload'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
@@ -52,6 +53,11 @@ const DashboardRoute = DashboardRouteImport.update({
 const HowToUseRoute = HowToUseRouteImport.update({
   id: '/how-to-use',
   path: '/how-to-use',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SetPasswordRoute = SetPasswordRouteImport.update({
@@ -131,6 +137,7 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AdminRouteWithChildren
   '/dashboard': typeof DashboardRouteWithChildren
   '/how-to-use': typeof HowToUseRoute
+  '/login': typeof LoginRoute
   '/set-password': typeof SetPasswordRoute
   '/upload': typeof UploadRoute
   '/admin/changelogs': typeof AdminChangelogsRoute
@@ -150,6 +157,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/accept-invite': typeof AcceptInviteRoute
   '/how-to-use': typeof HowToUseRoute
+  '/login': typeof LoginRoute
   '/set-password': typeof SetPasswordRoute
   '/upload': typeof UploadRoute
   '/admin/changelogs': typeof AdminChangelogsRoute
@@ -171,6 +179,7 @@ export interface FileRoutesById {
   '/admin': typeof AdminRouteWithChildren
   '/dashboard': typeof DashboardRouteWithChildren
   '/how-to-use': typeof HowToUseRoute
+  '/login': typeof LoginRoute
   '/set-password': typeof SetPasswordRoute
   '/upload': typeof UploadRoute
   '/admin/changelogs': typeof AdminChangelogsRoute
@@ -194,6 +203,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/dashboard'
     | '/how-to-use'
+    | '/login'
     | '/set-password'
     | '/upload'
     | '/admin/changelogs'
@@ -213,6 +223,7 @@ export interface FileRouteTypes {
     | '/'
     | '/accept-invite'
     | '/how-to-use'
+    | '/login'
     | '/set-password'
     | '/upload'
     | '/admin/changelogs'
@@ -233,6 +244,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/dashboard'
     | '/how-to-use'
+    | '/login'
     | '/set-password'
     | '/upload'
     | '/admin/changelogs'
@@ -255,6 +267,7 @@ export interface RootRouteChildren {
   AdminRoute: typeof AdminRouteWithChildren
   DashboardRoute: typeof DashboardRouteWithChildren
   HowToUseRoute: typeof HowToUseRoute
+  LoginRoute: typeof LoginRoute
   SetPasswordRoute: typeof SetPasswordRoute
   UploadRoute: typeof UploadRoute
   ProjectsIdRoute: typeof ProjectsIdRouteWithChildren
@@ -295,6 +308,13 @@ declare module '@tanstack/react-router' {
       path: '/how-to-use'
       fullPath: '/how-to-use'
       preLoaderRoute: typeof HowToUseRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/set-password': {
@@ -454,6 +474,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminRoute: AdminRouteWithChildren,
   DashboardRoute: DashboardRouteWithChildren,
   HowToUseRoute: HowToUseRoute,
+  LoginRoute: LoginRoute,
   SetPasswordRoute: SetPasswordRoute,
   UploadRoute: UploadRoute,
   ProjectsIdRoute: ProjectsIdRouteWithChildren,

@@ -6,6 +6,7 @@ import { createJob } from "@/lib/jobs.functions";
 import { ProjectForm, type ProjectFormValues } from "@/components/project-form";
 import { PageShell } from "@/components/layout";
 import { useAuth } from "@/lib/auth-context";
+import { SignInRequired } from "@/components/sign-in-required";
 
 export const Route = createFileRoute("/upload")({
   component: UploadPage,
@@ -22,16 +23,7 @@ function UploadPage() {
   const [submitting, setSubmitting] = useState(false);
 
   if (!user && !isAdmin) {
-    return (
-      <PageShell>
-        <div className="mx-auto max-w-md px-4 py-20 text-center">
-          <h1 className="font-heading text-2xl font-bold text-foreground">Sign in required</h1>
-          <p className="mt-2 text-muted-foreground">
-            You need a technician account to upload jobs.
-          </p>
-        </div>
-      </PageShell>
-    );
+    return <SignInRequired message="You need a technician account to upload jobs." />;
   }
 
   const onSubmit = async (values: ProjectFormValues) => {

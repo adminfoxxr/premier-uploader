@@ -1,4 +1,4 @@
-import { createFileRoute, Link, Outlet } from "@tanstack/react-router";
+import { createFileRoute, Link, Outlet, useRouterState } from "@tanstack/react-router";
 import { PageShell } from "@/components/layout";
 import { useAuth } from "@/lib/auth-context";
 
@@ -12,6 +12,7 @@ export const Route = createFileRoute("/dashboard")({
 
 function DashboardLayout() {
   const { user, loading } = useAuth();
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
 
   if (loading) {
     return (
@@ -32,7 +33,8 @@ function DashboardLayout() {
             You need a technician account to view your dashboard.
           </p>
           <Link
-            to="/admin"
+            to="/login"
+            search={{ redirect: pathname }}
             className="mt-4 inline-block text-sm font-medium text-primary hover:underline"
           >
             Go to sign in

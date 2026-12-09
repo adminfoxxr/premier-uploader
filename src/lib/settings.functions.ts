@@ -1,6 +1,4 @@
 import { createServerFn } from "@tanstack/react-start";
-import { z } from "zod";
-import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import type { AppSettings } from "./types";
 
 // Public: read app settings (upload_target, media links, etc.).
@@ -18,16 +16,3 @@ export const getSettings = createServerFn({ method: "GET" }).handler(async () =>
   for (const row of data ?? []) map[row.key] = row.value;
   return map;
 });
-
-// Admin: update a setting.
-export const updateSetting = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
-  .validator((data) => z.object({ key: z.string().min(1).max(100), value: z.string() }).parse(data))
-  .handler(async ({ data, context }) => {
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { error } = await supabaseAdmin
-      .from("app_settings")
-      .upsert({ key: data.key, value: data.value });
-    if (error) throw new Error(error.message);
-    return { ok: true };
-  });

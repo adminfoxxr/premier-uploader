@@ -27,9 +27,14 @@ function SetPassword() {
       const { error } = await supabase.auth.updateUser({ password });
       if (error) throw error;
       toast.success("Password updated.");
-      navigate({ to: "/admin" });
+      navigate({ to: "/dashboard" });
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Failed");
+      const message = err instanceof Error ? err.message : "Failed";
+      toast.error(
+        /session missing|not authenticated|jwt/i.test(message)
+          ? "This reset link has expired or was already used. Request a new one from the sign-in page."
+          : message,
+      );
     } finally {
       setLoading(false);
     }

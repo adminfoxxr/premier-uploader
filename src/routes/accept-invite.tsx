@@ -2,6 +2,7 @@ import { createFileRoute, useNavigate, useSearch } from "@tanstack/react-router"
 import { useServerFn } from "@tanstack/react-start";
 import { useState, useEffect } from "react";
 import { toast } from "sonner";
+import { supabase } from "@/integrations/supabase/client";
 import {
   getInvitationByToken,
   acceptInvitation,
@@ -54,8 +55,15 @@ function AcceptInvite() {
     setLoading(true);
     try {
       await acceptFn({ data: { token, email, password } });
-      toast.success("Password set! You can now sign in.");
-      navigate({ to: "/admin" });
+      // Sign straight in with the new password.
+      const { error: signInErr } = await supabase.auth.signInWithPassword({ email, password });
+      if (signInErr) {
+        toast.success("Account activated! Sign in with your new password.");
+        navigate({ to: "/login" });
+        return;
+      }
+      toast.success("Account activated. Welcome!");
+      navigate({ to: "/dashboard" });
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Failed");
     } finally {

@@ -123,34 +123,6 @@ export const deleteJob = createServerFn({ method: "POST" })
     return { ok: true };
   });
 
-// ---- Admin reads (all jobs, all users) via service-role client ----
-
-export const listAllJobsAdmin = createServerFn({ method: "GET" })
-  .middleware([requireSupabaseAuth])
-  .validator((data) =>
-    z
-      .object({
-        search: z.string().optional(),
-        sortKey: z.enum(["created", "date", "name"]).optional(),
-        sortDir: z.enum(["asc", "desc"]).optional(),
-        page: z.number().int().min(1).optional(),
-        pageSize: z.number().int().min(1).max(100).optional(),
-      })
-      .optional()
-      .parse(data),
-  )
-  .handler(async ({ data }) => {
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    return listJobsPublic(supabaseAdmin, {
-      search: data?.search,
-      tag: undefined,
-      sortKey: data?.sortKey ?? "created",
-      sortDir: data?.sortDir ?? "desc",
-      page: data?.page ?? 1,
-      pageSize: data?.pageSize ?? 20,
-    } as any);
-  });
-
 // Technician's own jobs (dashboard).
 export const listMyJobs = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])

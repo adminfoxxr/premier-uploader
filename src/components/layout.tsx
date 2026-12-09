@@ -54,7 +54,8 @@ export function TopBar() {
           {user || isAdmin ? (
             <>
               <Link
-                to={isAdmin ? "/admin" : "/dashboard/settings"}
+                to={isAdmin ? "/admin" : "/dashboard"}
+                title={isAdmin ? "Admin" : "My projects"}
                 className="hidden rounded-full bg-white/10 px-3 py-1 text-sm text-primary-foreground/85 transition-colors hover:bg-white/15 hover:text-white sm:inline"
               >
                 {isAdmin ? ADMIN_EMAIL : user?.email}
@@ -76,7 +77,7 @@ export function TopBar() {
                 size="sm"
                 className="bg-accent text-accent-foreground shadow-md shadow-accent/25 hover:bg-accent/90"
               >
-                <Link to="/admin">
+                <Link to="/login">
                   <LogIn className="mr-1 h-4 w-4" />
                   Sign in
                 </Link>
