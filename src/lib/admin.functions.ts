@@ -41,7 +41,7 @@ export const adminListJobs = createServerFn({ method: "POST" })
   .handler(async ({ data }) => {
     checkPasscode(data.passcode);
     const client = await adminClient();
-    return listJobsPublic(client, {
+    const { items, total } = await listJobsPublic(client, {
       search: data.search,
       tag: undefined,
       sortKey: data.sortKey ?? "created",
@@ -49,6 +49,8 @@ export const adminListJobs = createServerFn({ method: "POST" })
       page: data.page ?? 1,
       pageSize: data.pageSize ?? 20,
     });
+    const { attachCreatorEmails } = await import("./creators.server");
+    return { items: await attachCreatorEmails(client, items as Job[]), total };
   });
 
 export const adminGetJob = createServerFn({ method: "POST" })

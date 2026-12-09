@@ -55,7 +55,7 @@ export function TopBar() {
             <>
               <Link
                 to={isAdmin ? "/admin" : "/dashboard"}
-                title={isAdmin ? "Admin" : "My projects"}
+                title={isAdmin ? "Admin" : "Projects"}
                 className="hidden rounded-full bg-white/10 px-3 py-1 text-sm text-primary-foreground/85 transition-colors hover:bg-white/15 hover:text-white sm:inline"
               >
                 {isAdmin ? ADMIN_EMAIL : user?.email}

@@ -1,6 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
-import { createClient } from "@supabase/supabase-js";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import {
   listJobsPublic,
@@ -11,17 +10,13 @@ import {
 } from "./jobs.server";
 import type { Job } from "./types";
 
-// ---- Public reads (anon publishable client) ----
-
-// Build a publishable (anon) client for public hub reads. RLS public SELECT
-// policies apply. Created lazily inside the handler (env read at call time).
-function publishableClient() {
-  const url = process.env["SUPABASE_URL"];
-  const key = process.env["SUPABASE_PUBLISHABLE_KEY"];
-  if (!url || !key) throw new Error("Cloud env not configured");
-  return createClient(url, key, {
-    auth: { persistSession: false, autoRefreshToken: false },
-  });
+// ---- Public reads ----
+// The archive is public: everyone sees every job. The jobs table only lets
+// signed-in users read their own rows, so public reads go through the
+// service-role client on the server (read-only, and never return creator emails).
+async function readClient() {
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  return supabaseAdmin;
 }
 
 export const listJobs = createServerFn({ method: "GET" })
@@ -38,7 +33,7 @@ export const listJobs = createServerFn({ method: "GET" })
       .parse(data),
   )
   .handler(async ({ data }) => {
-    const client = publishableClient();
+    const client = await readClient();
     return listJobsPublic(client, {
       search: data.search,
       tag: data.tag,
@@ -52,13 +47,13 @@ export const listJobs = createServerFn({ method: "GET" })
 export const getJob = createServerFn({ method: "GET" })
   .validator((data) => z.object({ id: z.string() }).parse(data))
   .handler(async ({ data }) => {
-    const client = publishableClient();
+    const client = await readClient();
     const job = await getJobPublic(client, data.id);
     return job as Job | null;
   });
 
 export const listAllTags = createServerFn({ method: "GET" }).handler(async () => {
-  const client = publishableClient();
+  const client = await readClient();
   return listTagsPublic(client);
 });
 
@@ -123,8 +118,8 @@ export const deleteJob = createServerFn({ method: "POST" })
     return { ok: true };
   });
 
-// Technician's own jobs (dashboard).
-export const listMyJobs = createServerFn({ method: "GET" })
+// Technician dashboard: every job, labelled with its creator's email.
+export const listDashboardJobs = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .validator((data) =>
     z
@@ -137,21 +132,16 @@ export const listMyJobs = createServerFn({ method: "GET" })
       .optional()
       .parse(data),
   )
-  .handler(async ({ data, context }) => {
-    let q = context.supabase
-      .from("jobs")
-      .select("*", { count: "exact" })
-      .eq("created_by", context.userId);
-    const sortCol =
-      data?.sortKey === "date" ? "project_date" : data?.sortKey === "name" ? "title" : "created_at";
-    q = q.order(sortCol, {
-      ascending: data?.sortDir === "asc",
-      nullsFirst: data?.sortKey === "date" ? false : undefined,
-    } as any);
-    const ps = data?.pageSize ?? 20;
-    const pg = data?.page ?? 1;
-    q = q.range((pg - 1) * ps, pg * ps - 1);
-    const { data: rows, error, count } = await q;
-    if (error) throw new Error(error.message);
-    return { items: (rows ?? []) as Job[], total: count ?? 0 };
+  .handler(async ({ data }) => {
+    const client = await readClient();
+    const { items, total } = await listJobsPublic(client, {
+      search: undefined,
+      tag: undefined,
+      sortKey: data?.sortKey ?? "created",
+      sortDir: data?.sortDir ?? "desc",
+      page: data?.page ?? 1,
+      pageSize: data?.pageSize ?? 100,
+    });
+    const { attachCreatorEmails } = await import("./creators.server");
+    return { items: await attachCreatorEmails(client, items as Job[]), total };
   });

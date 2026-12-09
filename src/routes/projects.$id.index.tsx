@@ -46,7 +46,7 @@ function ProjectPage() {
             <Link to="/" className="text-sm text-muted-foreground hover:text-foreground">
               ← Back to hub
             </Link>
-            {(user || isAdmin) && (
+            {(isAdmin || (user && user.id === job.created_by)) && (
               <div className="mt-3">
                 <Button asChild variant="outline" size="sm">
                   <Link to="/projects/$id/edit" params={{ id }}>

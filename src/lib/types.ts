@@ -19,6 +19,8 @@ export type Job = {
   tags: string[] | null;
   media: MediaItem[] | null;
   created_by: string | null;
+  /** Only filled in for signed-in views (dashboard, admin). */
+  created_by_email?: string | null;
   assigned_to: string[] | null;
   created_at: string;
   updated_at: string;

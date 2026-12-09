@@ -44,6 +44,22 @@ function DashboardEditProject() {
     );
   }
 
+  // Everyone can view every project, but only its creator can change it.
+  if (job.created_by !== user.id) {
+    return (
+      <PageShell>
+        <div className="mx-auto max-w-3xl px-4 py-12 text-center">
+          <h1 className="font-heading text-2xl font-bold text-foreground">
+            Can't edit this project
+          </h1>
+          <p className="mt-2 text-muted-foreground">
+            Only the technician who created this project can edit it.
+          </p>
+        </div>
+      </PageShell>
+    );
+  }
+
   const onSubmit = async (values: ProjectFormValues) => {
     setSubmitting(true);
     try {

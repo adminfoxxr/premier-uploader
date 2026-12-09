@@ -53,7 +53,7 @@ function DashboardLayout() {
             activeProps={{ className: "font-semibold text-primary" }}
             className="text-muted-foreground hover:text-foreground"
           >
-            My projects
+            Projects
           </Link>
           <span className="text-muted-foreground">/</span>
           <Link

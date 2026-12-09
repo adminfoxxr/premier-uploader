@@ -1,5 +1,5 @@
 import { createLink } from "@tanstack/react-router";
-import { MapPin, Calendar, Wrench, ArrowUpRight, Images } from "lucide-react";
+import { MapPin, Calendar, Wrench, ArrowUpRight, Images, UserRound } from "lucide-react";
 import { motion } from "motion/react";
 import type { Job } from "@/lib/types";
 
@@ -84,6 +84,12 @@ export function JobCard({ job }: { job: Job }) {
             </span>
           )}
         </div>
+        {job.created_by_email !== undefined && (
+          <p className="mt-2 inline-flex max-w-full items-center gap-1 text-xs text-muted-foreground">
+            <UserRound className="h-3 w-3 shrink-0" />
+            <span className="truncate">Created by {job.created_by_email ?? "unknown user"}</span>
+          </p>
+        )}
         {job.tags && job.tags.length > 0 && (
           <div className="mt-3 flex flex-wrap gap-1">
             {job.tags.slice(0, 4).map((t) => (
