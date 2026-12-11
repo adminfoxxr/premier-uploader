@@ -153,8 +153,8 @@ CREATE POLICY "Authenticated read app settings" ON public.app_settings
 -- ===== SEED: app settings =====
 INSERT INTO public.app_settings (key, value) VALUES
   ('upload_target', 'cloud'),
-  ('media_storage_url', 'https://crm.foxxr.com/v2/location/rTBwZEa0RE4OcYTpfDLd/media-storage'),
-  ('ghl_location_id', 'rTBwZEa0RE4OcYTpfDLd'),
+  ('media_storage_url', 'https://crm.foxxr.com/v2/location/dbrS4ZxLtYvjwTDP2eOj/media-storage'),
+  ('ghl_location_id', 'dbrS4ZxLtYvjwTDP2eOj'),
   ('root_folder', 'Projects'),
   ('admin_email', 'admin@foxxr.com')
 ON CONFLICT (key) DO NOTHING;

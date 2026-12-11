@@ -28,18 +28,24 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { HERO_HEADLINE, HERO_ACCENT, INTRO, INDUSTRY } from "@/lib/app-config";
+import {
+  HERO_HEADLINE,
+  HERO_ACCENT,
+  INTRO,
+  INDUSTRY,
+  HOME_TITLE,
+  META_DESCRIPTION,
+} from "@/lib/app-config";
 import type { SortKey, SortDir, ViewMode } from "@/lib/types";
 
 export const Route = createFileRoute("/")({
   component: Hub,
   head: () => ({
     meta: [
-      { title: "H2O Detections' Project Archive — Leak Detection" },
+      { title: HOME_TITLE },
       {
         name: "description",
-        content:
-          "Photos, videos, testimonials and tags from recently completed leak detection work — organized in the sub-account media library.",
+        content: META_DESCRIPTION,
       },
     ],
   }),

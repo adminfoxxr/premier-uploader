@@ -34,11 +34,12 @@ import {
   QueryError,
   TableSkeleton,
 } from "@/components/admin-ui";
+import { pageTitle } from "@/lib/app-config";
 
 export const Route = createFileRoute("/admin/users")({
   component: AdminUsers,
   head: () => ({
-    meta: [{ title: "Users — H2O Detections' Project Archive" }],
+    meta: [{ title: pageTitle("Users") }],
   }),
 });
 

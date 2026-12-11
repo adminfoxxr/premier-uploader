@@ -1,12 +1,13 @@
 import { createFileRoute, Link, Outlet, useRouterState } from "@tanstack/react-router";
 import { PageShell } from "@/components/layout";
 import { useAuth } from "@/lib/auth-context";
+import { pageTitle } from "@/lib/app-config";
 
 export const Route = createFileRoute("/dashboard")({
   component: DashboardLayout,
   ssr: false,
   head: () => ({
-    meta: [{ title: "Dashboard — H2O Detections' Project Archive" }],
+    meta: [{ title: pageTitle("Dashboard") }],
   }),
 });
 

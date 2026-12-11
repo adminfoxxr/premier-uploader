@@ -13,7 +13,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { AuthProvider } from "@/lib/auth-context";
 import { MotionConfig } from "motion/react";
-import { APP_NAME } from "@/lib/app-config";
+import { HOME_TITLE, META_DESCRIPTION, OG_DESCRIPTION, APP_NAME } from "@/lib/app-config";
 
 import appCss from "../styles.css?url";
 import { reportVibeError } from "../lib/vibe-error-reporting";
@@ -88,17 +88,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: `${APP_NAME} — ${"Leak Detection"}` },
+      { title: HOME_TITLE },
       {
         name: "description",
-        content:
-          "Photos, videos, testimonials and tags from recently completed leak detection work — organized in the sub-account media library.",
+        content: META_DESCRIPTION,
       },
       { property: "og:title", content: APP_NAME },
       {
         property: "og:description",
-        content:
-          "Photos, videos, testimonials and tags from recently completed leak detection work.",
+        content: OG_DESCRIPTION,
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

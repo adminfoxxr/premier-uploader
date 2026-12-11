@@ -15,13 +15,13 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { INDUSTRY } from "@/lib/app-config";
+import { INDUSTRY, SERVICE_NOUN, pageTitle } from "@/lib/app-config";
 
 export const Route = createFileRoute("/how-to-use")({
   component: HowToUse,
   head: () => ({
     meta: [
-      { title: "How to use — H2O Detections' Project Archive" },
+      { title: pageTitle("How to use") },
       { name: "description", content: "How technicians log a completed job." },
     ],
   }),
@@ -30,7 +30,7 @@ export const Route = createFileRoute("/how-to-use")({
 const STEPS = [
   "Sign in with your technician account (super admin must invite you first).",
   'Click "+ Upload job" in the top bar.',
-  "Fill in the job name, the leak detection service you performed, the city, and the date the job was completed.",
+  `Fill in the job name, the ${SERVICE_NOUN} service you performed, the city, and the date the job was completed.`,
   "Add a short description and, if the customer gave one, a testimonial.",
   "Tag the job so it's easy to search later: click a saved tag or type a new one and press Enter. The team's saved services and tags are managed in Settings.",
   "Drag in your photos and videos. When you submit, they upload into the Projects folder, in a sub-folder named after this job.",

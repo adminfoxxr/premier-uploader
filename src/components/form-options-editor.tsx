@@ -7,6 +7,7 @@ import type { FormOptions } from "@/lib/form-options.server";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { SERVICE_EXAMPLE, TAG_EXAMPLE } from "@/lib/app-config";
 
 // Edit the shared Services and Tags lists. `save` is the technician or the
 // super admin save call.
@@ -66,7 +67,7 @@ export function FormOptionsEditor({
         <ListCard
           title="Services"
           description="Offered in the job form's Service field."
-          placeholder="e.g. Slab leak detection"
+          placeholder={SERVICE_EXAMPLE}
           maxLength={255}
           values={draft.services}
           suggestions={q.data.unlisted.services}
@@ -76,7 +77,7 @@ export function FormOptionsEditor({
         <ListCard
           title="Tags"
           description="Offered as one-click tags in the job form."
-          placeholder="e.g. slab leak"
+          placeholder={TAG_EXAMPLE}
           maxLength={60}
           values={draft.tags}
           suggestions={q.data.unlisted.tags}

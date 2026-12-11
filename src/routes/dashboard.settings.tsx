@@ -5,11 +5,12 @@ import { getMyProfile } from "@/lib/users.functions";
 import { updateFormOptions } from "@/lib/form-options.functions";
 import { FormOptionsEditor } from "@/components/form-options-editor";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { pageTitle } from "@/lib/app-config";
 
 export const Route = createFileRoute("/dashboard/settings")({
   component: DashboardSettings,
   head: () => ({
-    meta: [{ title: "Settings — H2O Detections' Project Archive" }],
+    meta: [{ title: pageTitle("Settings") }],
   }),
 });
 

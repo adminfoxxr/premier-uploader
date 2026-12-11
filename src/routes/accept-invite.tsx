@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { pageTitle } from "@/lib/app-config";
 
 export const Route = createFileRoute("/accept-invite")({
   component: AcceptInvite,
@@ -20,7 +21,7 @@ export const Route = createFileRoute("/accept-invite")({
   }),
   ssr: false,
   head: () => ({
-    meta: [{ title: "Accept invite — H2O Detections' Project Archive" }],
+    meta: [{ title: pageTitle("Accept invite") }],
   }),
 });
 

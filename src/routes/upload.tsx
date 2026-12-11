@@ -7,12 +7,13 @@ import { ProjectForm, type ProjectFormValues } from "@/components/project-form";
 import { PageShell } from "@/components/layout";
 import { useAuth } from "@/lib/auth-context";
 import { SignInRequired } from "@/components/sign-in-required";
+import { pageTitle } from "@/lib/app-config";
 
 export const Route = createFileRoute("/upload")({
   component: UploadPage,
   ssr: false,
   head: () => ({
-    meta: [{ title: "Upload job — H2O Detections' Project Archive" }],
+    meta: [{ title: pageTitle("Upload job") }],
   }),
 });
 

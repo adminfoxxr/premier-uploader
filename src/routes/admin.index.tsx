@@ -11,11 +11,12 @@ import { JobCard } from "@/components/job-card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { AdminSection, ConfirmButton, EmptyState, QueryError } from "@/components/admin-ui";
+import { pageTitle } from "@/lib/app-config";
 
 export const Route = createFileRoute("/admin/")({
   component: AdminProjects,
   head: () => ({
-    meta: [{ title: "All projects — H2O Detections' Project Archive" }],
+    meta: [{ title: pageTitle("All projects") }],
   }),
 });
 

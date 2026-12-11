@@ -21,11 +21,12 @@ import {
   QueryError,
   TableSkeleton,
 } from "@/components/admin-ui";
+import { pageTitle } from "@/lib/app-config";
 
 export const Route = createFileRoute("/admin/error-logs")({
   component: AdminErrorLogs,
   head: () => ({
-    meta: [{ title: "Error logs — H2O Detections' Project Archive" }],
+    meta: [{ title: pageTitle("Error logs") }],
   }),
 });
 

@@ -5,11 +5,12 @@ import { Plus } from "lucide-react";
 import { listDashboardJobs } from "@/lib/jobs.functions";
 import { JobCard } from "@/components/job-card";
 import { Button } from "@/components/ui/button";
+import { pageTitle } from "@/lib/app-config";
 
 export const Route = createFileRoute("/dashboard/")({
   component: DashboardIndex,
   head: () => ({
-    meta: [{ title: "Projects — H2O Detections' Project Archive" }],
+    meta: [{ title: pageTitle("Projects") }],
   }),
 });
 

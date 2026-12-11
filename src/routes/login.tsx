@@ -9,6 +9,7 @@ import { PageShell } from "@/components/layout";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { pageTitle } from "@/lib/app-config";
 
 // Only allow same-site paths as a post-login destination (no "//evil.com").
 function safeRedirect(value: unknown): string | undefined {
@@ -25,7 +26,7 @@ export const Route = createFileRoute("/login")({
     return redirect ? { redirect } : {};
   },
   head: () => ({
-    meta: [{ title: "Technician sign in — H2O Detections' Project Archive" }],
+    meta: [{ title: pageTitle("Technician sign in") }],
   }),
 });
 

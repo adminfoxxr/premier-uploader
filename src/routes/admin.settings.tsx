@@ -11,14 +11,14 @@ import {
 } from "@/lib/admin.functions";
 import { FormOptionsEditor } from "@/components/form-options-editor";
 import { useAuth } from "@/lib/auth-context";
-import { MEDIA_STORAGE_URL } from "@/lib/app-config";
+import { MEDIA_STORAGE_URL, pageTitle } from "@/lib/app-config";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { AdminSection, QueryError } from "@/components/admin-ui";
 
 export const Route = createFileRoute("/admin/settings")({
   component: AdminSettings,
   head: () => ({
-    meta: [{ title: "Settings — H2O Detections' Project Archive" }],
+    meta: [{ title: pageTitle("Settings") }],
   }),
 });
 

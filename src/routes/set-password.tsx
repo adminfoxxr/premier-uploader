@@ -6,12 +6,13 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { pageTitle } from "@/lib/app-config";
 
 export const Route = createFileRoute("/set-password")({
   component: SetPassword,
   ssr: false,
   head: () => ({
-    meta: [{ title: "Set password — H2O Detections' Project Archive" }],
+    meta: [{ title: pageTitle("Set password") }],
   }),
 });
 

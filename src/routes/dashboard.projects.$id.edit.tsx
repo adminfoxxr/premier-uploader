@@ -8,12 +8,13 @@ import { ProjectForm, projectToValues, type ProjectFormValues } from "@/componen
 import { PageShell } from "@/components/layout";
 import { useAuth } from "@/lib/auth-context";
 import { SignInRequired } from "@/components/sign-in-required";
+import { pageTitle } from "@/lib/app-config";
 
 export const Route = createFileRoute("/dashboard/projects/$id/edit")({
   component: DashboardEditProject,
   ssr: false,
   head: () => ({
-    meta: [{ title: "Edit my project — H2O Detections' Project Archive" }],
+    meta: [{ title: pageTitle("Edit my project") }],
   }),
 });
 

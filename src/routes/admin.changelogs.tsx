@@ -5,11 +5,12 @@ import { adminListChangelogs } from "@/lib/admin.functions";
 import { useAuth } from "@/lib/auth-context";
 import { fmtDate } from "@/lib/utils";
 import { AdminSection, EmptyState, QueryError } from "@/components/admin-ui";
+import { pageTitle } from "@/lib/app-config";
 
 export const Route = createFileRoute("/admin/changelogs")({
   component: AdminChangelogs,
   head: () => ({
-    meta: [{ title: "Changelogs — H2O Detections' Project Archive" }],
+    meta: [{ title: pageTitle("Changelogs") }],
   }),
 });
 

@@ -6,11 +6,12 @@ import { getJob } from "@/lib/jobs.functions";
 import { PageShell } from "@/components/layout";
 import { useAuth } from "@/lib/auth-context";
 import { Button } from "@/components/ui/button";
+import { pageTitle } from "@/lib/app-config";
 
 export const Route = createFileRoute("/projects/$id/")({
   component: ProjectPage,
   head: () => ({
-    meta: [{ title: "Project — H2O Detections' Project Archive" }],
+    meta: [{ title: pageTitle("Project") }],
   }),
 });
 

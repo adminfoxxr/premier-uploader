@@ -19,7 +19,7 @@ import { toast } from "sonner";
 import { useServerFn } from "@tanstack/react-start";
 import { verifyAdminPasscode } from "@/lib/admin-auth.functions";
 import { useAuth } from "@/lib/auth-context";
-import { ADMIN_EMAIL } from "@/lib/app-config";
+import { ADMIN_EMAIL, pageTitle } from "@/lib/app-config";
 import { PageShell } from "@/components/layout";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -29,7 +29,7 @@ export const Route = createFileRoute("/admin")({
   component: AdminLayout,
   ssr: false,
   head: () => ({
-    meta: [{ title: "Admin — H2O Detections' Project Archive" }],
+    meta: [{ title: pageTitle("Admin") }],
   }),
 });
 

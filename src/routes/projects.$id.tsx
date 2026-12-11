@@ -1,9 +1,10 @@
 import { createFileRoute, Outlet } from "@tanstack/react-router";
+import { pageTitle } from "@/lib/app-config";
 
 export const Route = createFileRoute("/projects/$id")({
   component: ProjectLayout,
   head: () => ({
-    meta: [{ title: "Project — H2O Detections' Project Archive" }],
+    meta: [{ title: pageTitle("Project") }],
   }),
 });
 
