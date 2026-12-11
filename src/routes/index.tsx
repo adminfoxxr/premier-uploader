@@ -33,6 +33,7 @@ import {
   HERO_ACCENT,
   INTRO,
   INDUSTRY,
+  NAME_SUFFIX,
   HOME_TITLE,
   META_DESCRIPTION,
 } from "@/lib/app-config";
@@ -389,7 +390,7 @@ function Hero({ total }: { total: number }) {
         className="absolute inset-0 -z-10 opacity-[0.07] [background-image:radial-gradient(white_1px,transparent_1px)] [background-size:22px_22px]"
       />
 
-      {/* Ripple rings — "leak found" pulse */}
+      {/* Ripple rings — "water found" pulse */}
       <div
         aria-hidden
         className="absolute right-[12%] top-1/2 -z-10 hidden -translate-y-1/2 lg:block"
@@ -422,7 +423,7 @@ function Hero({ total }: { total: number }) {
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75" />
             <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
           </span>
-          {INDUSTRY} project archive
+          {INDUSTRY} {NAME_SUFFIX.toLowerCase()}
         </motion.span>
 
         <motion.h1

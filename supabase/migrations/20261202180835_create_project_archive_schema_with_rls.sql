@@ -161,7 +161,7 @@ ON CONFLICT (key) DO NOTHING;
 
 -- ===== SEED: changelogs (full app history) =====
 INSERT INTO public.changelogs (title, description, version, created_at) VALUES
-  ('Initial release', 'Project Archive app launched for H2O Detections. Public job hub, technician uploads, super-admin dashboard, invite-only auth, and sub-account media library integration.', '1.0.0', now() - interval '60 days'),
+  ('Initial release', 'Project Uploader app launched for Premier Basement Waterproofing. Public job hub, technician uploads, super-admin dashboard, invite-only auth, and sub-account media library integration.', '1.0.0', now() - interval '60 days'),
   ('Media manager', 'Added a media manager to project edit pages: view attached files, add more, and delete files from storage — not just the database record.', '1.1.0', now() - interval '45 days'),
   ('Hub improvements', 'Added grid/list view toggle, 1–4 column selector, sort by date created / project date / project name with asc/desc, and page-size selector (10/20/50/100).', '1.2.0', now() - interval '30 days'),
   ('Invite-only auth', 'Disabled public sign-up. Technicians now join only by super-admin invite; Cloud sends the invite email and the invitee sets a password on /set-password.', '1.3.0', now() - interval '15 days'),
