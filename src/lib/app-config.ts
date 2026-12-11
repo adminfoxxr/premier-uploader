@@ -46,7 +46,7 @@ export const SERVICE_SUGGESTIONS = [
 ];
 // Placeholders in Settings → Services & tags.
 export const SERVICE_EXAMPLE = "e.g. Sump Pump Installation";
-export const TAG_EXAMPLE = "e.g. wet basement";
+export const TAG_EXAMPLE = "e.g. basement leak";
 export const CITY_PLACE = "e.g. Morristown, NJ";
 export const DESC_PLACE =
   "e.g. Installed an interior perimeter drain along the north and east walls, added a sump pump with battery backup, and sealed the wall cracks.";

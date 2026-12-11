@@ -390,7 +390,7 @@ function Hero({ total }: { total: number }) {
         className="absolute inset-0 -z-10 opacity-[0.07] [background-image:radial-gradient(white_1px,transparent_1px)] [background-size:22px_22px]"
       />
 
-      {/* Ripple rings — "water found" pulse */}
+      {/* Ripple rings — "leak found" pulse */}
       <div
         aria-hidden
         className="absolute right-[12%] top-1/2 -z-10 hidden -translate-y-1/2 lg:block"
